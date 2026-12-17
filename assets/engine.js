@@ -231,9 +231,15 @@
       cap.n.innerHTML = L.capHtml; cap.n.style.whiteSpace = "normal"; cap.wfix = Y.capW; cap.n.style.width = Y.capW + "px";
       cap.n.style.textAlign = isD ? "right" : "left"; cap.n.classList.remove("j", "c", "r");
       if (!isD) { cap.n.style.fontSize = "15px"; cap.n.style.lineHeight = "22px"; }   // phone: captions one step under the text
-      var cy = isD ? top : top + H + Y.m, cx = isD ? x0 - Y.capGap - Y.capW : Y.x, c0 = cap.e.f[0].g;
+      var cw = Y.capW;
+      if (isD) {   // desktop: the caption box widens until the text sits on 2–3 lines (never one word per line)
+        cap.n.style.textWrap = "balance"; var lh = parseFloat(getComputedStyle(cap.n).lineHeight) || 23, nbr = (L.capHtml.match(/<br>/g) || []).length, maxL = Math.min(3, nbr ? nbr + 1 : 2);   // each written line on one line where it fits
+        while (cw < 360 && cap.n.offsetHeight > maxL * lh + 2) { cw += 10; cap.n.style.width = cw + "px"; }
+        cap.wfix = cw;
+      }
+      var cy = isD ? top : top + H + Y.m, cx = isD ? x0 - Y.capGap - cw : Y.x, c0 = cap.e.f[0].g;
       cap.e = Object.assign({}, cap.e, { txt: cap.n.textContent, noanchor: 1, capbot: undefined, capimg: undefined, ralign: isD ? 1 : 0, f: cap.e.f.map(function (f, k) { var r = rectOf(im.e, im.e.f[k].g);
-        return { o: f.o, g: Object.assign({}, f.g, { x: cx, y: cy + (r[1] - top), w: Y.capW }) }; }) });
+        return { o: f.o, g: Object.assign({}, f.g, { x: cx, y: cy + (r[1] - top), w: cw }) }; }) });
       cap.dy = 0; cap.anchor = im; cap.push = 0;
       if (!isD) capBot = cy + Math.max(cap.n.offsetHeight, 2 * 19.5);   // caption slot: at least two lines, so the body lands at the same height on every page
       if (L.to) go(cap, function () { nav(L.to); });
@@ -429,15 +435,22 @@
   var COLEND = 0;
   function collectionD(col) {
     var D = SYS.d, tx = D.bodyX, tw = D.bodyW, bot = D.heroBot;
-    var top = bot - D.heroH, W = D.heroW, hx = D.right - W, y;
-    if (col.heroes.length) heroCarousel(col.heroes, hx, top, W, D.heroH);
+    var top = D.menuTop + (col.partner ? 22 : 0), HH = bot - top, W = HH * 4 / 5, hx = D.right - W, y;   // photo runs from the top of the menu to the bottom line (4:5)
+    if (col.heroes.length) heroCarousel(col.heroes, hx, top, W, HH);
     // text, measured, then placed so its last line sits on the bottom line
     var d = mText(col.desc + (col.released ? "<br><br>" + col.released : ""), tx, 0, tw, { s: 15, lh: 23, align: "justify" });
     var dh = d.n.offsetHeight, ty = bot - dh;
     setGeo(d, tx, ty, tw); d.wfix = tw; d.n.classList.add("j"); d.pin = true;
     var t = mText(col.label, tx, ty - 19.5 - 24, tw, { s: 13, lh: 19.5 }); t.pin = true;
     // products: the phone arrangement, larger, starting one step under the photo's arrows
-    var k = 1.5, x0 = D.right - 402 * k, base = (col.heroes.length ? bot + 60 + D.l : top), end = base;
+    var k = 1.5, x0 = D.right - 402 * k, base = (col.heroes.length ? bot + 60 + D.l : bot - D.heroH), end = base;
+    if (!col.heroes.length) {   // no photo (Outono): the products sit centred in the space beside the text, all on the first screen
+      var ok = col.pieces.filter(function (pc) { return C.products[pc.product]; }), y0 = Math.min.apply(null, ok.map(function (pc) { return Math.min(pc.y, pc.ly); }));
+      var hOf = function (kk) { return Math.max.apply(null, ok.map(function (pc) { return Math.max((pc.y + pc.h) * kk, pc.ly * kk + 2 * 22); })) - y0 * kk; };
+      while (k > 0.8 && hOf(k) > HH) k -= 0.05;
+      base = top + (HH - hOf(k)) / 2 - y0 * k;
+      x0 = (tx + tw + D.m + D.right) / 2 - 201 * k;
+    }
     col.pieces.forEach(function (pc) {
       var p = C.products[pc.product]; if (!p) return;
       var im = mImg(pc.img, x0 + pc.x * k, base + pc.y * k, pc.w * k, pc.h * k); im.n.firstChild.style.objectFit = "contain"; im.n.firstChild.alt = pTitle(p);
@@ -1075,7 +1088,11 @@
         else { g.x = R - (R - g.x) * K; g.y = t + (g.y - t) * K; g.w = g.w * K; if (g.h !== undefined) g.h = g.h * K; }
         return { o: f.o, g: g }; }) });
       nd.anchor = null;
-      if (nd.e.k === "text") { var fs = parseFloat(nd.n.style.fontSize) || 13, lh = parseFloat(nd.n.style.lineHeight) || fs * 1.5; nd.n.style.fontSize = fs * K + "px"; nd.n.style.lineHeight = lh * K + "px"; if (nd.wfix) nd.wfix *= K; nd.n.style.width = nd.e.f[0].g.w + "px"; }
+      if (nd.e.k === "text") {   // card text one point larger than the scaled card; its box widens around its centre so the lines wrap as before
+        var fs = parseFloat(nd.n.style.fontSize) || 13, lh = parseFloat(nd.n.style.lineHeight) || fs * 1.5, q = (fs * K + 1) / (fs * K);
+        nd.n.style.fontSize = (fs * K + 1) + "px"; nd.n.style.lineHeight = (lh * K + 1.5) + "px";
+        nd.e.f.forEach(function (f) { var w2 = f.g.w * q; f.g.x -= (w2 - f.g.w) / 2; f.g.w = w2; });
+        if (nd.wfix) nd.wfix *= K * q; nd.n.style.width = nd.e.f[0].g.w + "px"; }
     });
   }
   /* catalog request form */
@@ -1222,18 +1239,23 @@
       x -= e.deltaX / scale; v = 0; wheelT = performance.now();
     }, { passive: false });
     m.addEventListener("click", function (e) { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
-    $$("img", m).forEach(function (i) { i.draggable = false; i.addEventListener("load", function () { third = 0; }); });
+    $$("img", m).forEach(function (i) { i.draggable = false; i.addEventListener("load", function () { third = 0; gapDone = false; }); });
     /* runs only while the strip is on screen; sizes are measured once, not every frame */
     var vis = false, near = false, running = false, third = 0, lastClip = "";
     var io = new IntersectionObserver(function (es) { es.forEach(function (en) { vis = en.isIntersecting; }); if (vis && !running) { running = true; requestAnimationFrame(tick); } }, { rootMargin: "0px 0px 0px 0px" });
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (en) { near = en.isIntersecting; }); }, { rootMargin: "0px 0px -8% 0px" });
     io.observe(m); io2.observe(m);
-    window.addEventListener("resize", function () { third = 0; });
+    window.addEventListener("resize", function () { third = 0; gapDone = false; });
+    var gapDone = false;
     function tick(now) {
       if (!document.body.contains(m)) { io.disconnect(); io2.disconnect(); running = false; return; }
       if (!vis) { running = false; return; }
       if (!third) third = tr.scrollWidth / 3;
       var W = parseFloat(m.style.width) || 1440, r = { width: third };
+      if (mode === "d" && !gapDone && third > 0) {   // desktop: spread the logos so one full set is wider than the screen (no logo shows twice)
+        gapDone = true; var nL = C.pastWork.length, g0 = parseFloat(getComputedStyle(tr).columnGap) || 64, sum = third - nL * g0, g = Math.max(64, Math.ceil((W + 160 - sum) / nL));
+        if (Math.abs(g - g0) > 1) { tr.style.gap = g + "px"; third = tr.scrollWidth / 3; }
+      }
       if (x === null && third > 0 && r.width) {
         x = -third; L = null; phase = 1;        // nothing shown yet; the strip builds up under "past work"
       }
@@ -1273,7 +1295,15 @@
     var imgs = els(function (e) { return e.k === "img"; });
     if (mode === "d" && c.layout) {                 // desktop: photos placed as in the Figma frame, right edge on the margin
       imgs.forEach(function (nd) { nd.hidden = true; });
-      c.layout.forEach(function (it) { addImg(it, { ralign: 1 }); });
+      // photos as large as the space allows: from one step right of the (landing-width) text column to the right margin, bottom on the 790 line
+      var D = SYS.d, L0 = Math.min.apply(null, c.layout.map(function (it) { return it.x; })), T0 = Math.min.apply(null, c.layout.map(function (it) { return it.y; })),
+        B0 = Math.max.apply(null, c.layout.map(function (it) { return it.y + it.h; })), RR = D.right, minX = D.bodyX + D.bodyW + D.m - RDX();
+      var K = Math.min((RR - minX) / (RR - L0), (D.heroBot - D.menuTop) / (B0 - T0));
+      c.layout.forEach(function (it) { addImg(Object.assign({}, it, { x: RR - (RR - it.x) * K, y: D.heroBot - (B0 - it.y) * K, w: it.w * K, h: it.h * K }), { ralign: 1 }); });
+      // text column as wide as on the landing pages
+      nodes.forEach(function (nd) { if (nd.e.k !== "text" || nd.hidden) return; var g = nd.e.f[0].g; if (Math.abs(g.x - 79) > 2 || g.y > 700) return;
+        nd.e = Object.assign({}, nd.e, { f: nd.e.f.map(function (f) { return { o: f.o, g: Object.assign({}, f.g, { x: D.bodyX, w: D.bodyW }) }; }) });
+        nd.wfix = D.bodyW; nd.n.style.width = D.bodyW + "px"; nd.n.style.whiteSpace = "normal"; });
     } else if (mode === "m" && c.mobile) {
       imgs.slice().sort(function (a, b) { return rectOf(a.e, a.e.f[0].g)[1] - rectOf(b.e, b.e.f[0].g)[1]; }).forEach(function (nd, k) {
         var it = c.mobile[k]; if (!it) { nd.hidden = true; return; } if (typeof it === "string") it = { src: it };
