@@ -511,7 +511,17 @@
   /* 4:5 photo carousel with dots under it: swipe or tap to move, dots jump */
   function heroCarousel(imgs, x, y, W, H, pin) {
     var fit = function (src) { return /^cut-|-whole\./.test(src) ? "contain" : "cover"; };   // "-whole" photos are shown uncropped   // cut-out product shots sit whole on the wall
-    var keepWide = function (img) { var f = function () { if (img.naturalWidth > img.naturalHeight) img.style.objectFit = "contain"; }; if (img.complete) f(); img.addEventListener("load", f); };   // landscape photos stay whole, centred in the 4:5 box
+    /* desktop product page: a landscape photo is shown larger, whole, as tall as the box is wide, centred on the box's middle and held at its right edge */
+    var WIDE = mode === "d" && !!pin, box = function (r) {
+      var w = W, h = H, xx = x, yy = y;
+      if (r) { h = W; w = Math.min(h * r, W * 1.5); h = w / r; xx = x + W - w; yy = y + (H - h) / 2; }
+      im.e = Object.assign({}, im.e, { f: im.e.f.map(function (f) { return { o: f.o, g: { c0: xx, c1: yy, c2: xx + w, c3: yy + h, cx: xx + w / 2, cy: yy + h / 2, w: w, h: h, r: 0 } }; }) });
+      render();
+    };
+    var keepWide = function (img) { var f = function () {
+      var land = img.naturalWidth > img.naturalHeight * 1.05;
+      if (WIDE) { box(land && !/^cut-/.test(img.src.split("/").pop()) ? img.naturalWidth / img.naturalHeight : 0); if (land) img.style.objectFit = "cover"; return; }
+      if (land) img.style.objectFit = "contain"; }; if (img.complete) f(); img.addEventListener("load", f); };   // landscape photos stay whole, centred in the box
     var im = mImg(/\.mp4$/.test(imgs[0]) ? imgs[0].replace(/\.mp4$/, "-poster.jpg") : imgs[0], x, y, W, H); im.pin = !!pin; im.n.firstChild.style.objectFit = fit(imgs[0]); keepWide(im.n.firstChild);
     imgs.slice(1).forEach(function (s) { if (!/\.mp4$/.test(s)) { var i = new Image(); i.src = IMG + s; } });   // ready before the first swipe (videos load only when shown)
     /* a clip in the gallery: silent, looping, plays inline; fetched only when its slide comes up */
