@@ -512,15 +512,19 @@
   function heroCarousel(imgs, x, y, W, H, pin) {
     var fit = function (src) { return /^cut-|-whole\./.test(src) ? "contain" : "cover"; };   // "-whole" photos are shown uncropped   // cut-out product shots sit whole on the wall
     /* desktop product page: a landscape photo is shown larger, whole, as tall as the box is wide, centred on the box's middle and held at its right edge */
-    var WIDE = mode === "d" && !!pin, box = function (r) {
+    var moveDots = function () { if (!dots || !dots.e || api.cx === undefined) return; dots.e = Object.assign({}, dots.e, { f: dots.e.f.map(function (f) { return { o: f.o, g: Object.assign({}, f.g, { x: api.cx - 100 }) }; }) }); };   // arrows stay centred under the photo
+    var api = {}, WIDE = mode === "d", box = function (r) {   // every desktop carousel (product pages and collection headers)
       var w = W, h = H, xx = x, yy = y;
-      if (r) { h = W; w = Math.min(h * r, W * 1.5); h = w / r; xx = x + W - w; yy = y + (H - h) / 2; }
+      if (r) { w = W * 1.145; h = w / r; if (h > H) { h = H; w = h * r; } xx = x + W - w; yy = y + H - h; }   // landscape: same bottom-right corner, reaches further left (Figma: 587 wide against the 513 portrait box)
       im.e = Object.assign({}, im.e, { f: im.e.f.map(function (f) { return { o: f.o, g: { c0: xx, c1: yy, c2: xx + w, c3: yy + h, cx: xx + w / 2, cy: yy + h / 2, w: w, h: h, r: 0 } }; }) });
+      var vis = r || !api.narrow ? w : Math.min(w, h * api.narrow);   // a contained (uncropped) portrait narrower than the box: things line up with the photo, not the box
+      if (api.onBox) api.onBox(!!r, { x: xx + w - vis, y: yy, w: vis, h: h });
+      api.cx = xx + w - vis / 2; moveDots();
       render();
     };
     var keepWide = function (img) { var f = function () {
-      var land = img.naturalWidth > img.naturalHeight * 1.05;
-      if (WIDE) { box(land && !/^cut-/.test(img.src.split("/").pop()) ? img.naturalWidth / img.naturalHeight : 0); if (land) img.style.objectFit = "cover"; return; }
+      var land = img.naturalWidth > img.naturalHeight * 0.95;
+      if (WIDE) { var nar = !land && img.style.objectFit === "contain"; img.style.objectPosition = nar ? "100% 100%" : ""; api.narrow = nar ? img.naturalWidth / img.naturalHeight : 0; box(land && !/^cut-/.test(img.src.split("/").pop()) ? img.naturalWidth / img.naturalHeight : 0); if (land) img.style.objectFit = "cover"; return; }
       if (land) img.style.objectFit = "contain"; }; if (img.complete) f(); img.addEventListener("load", f); };   // landscape photos stay whole, centred in the box
     var im = mImg(/\.mp4$/.test(imgs[0]) ? imgs[0].replace(/\.mp4$/, "-poster.jpg") : imgs[0], x, y, W, H); im.pin = !!pin; im.n.firstChild.style.objectFit = fit(imgs[0]); keepWide(im.n.firstChild);
     imgs.slice(1).forEach(function (s) { if (!/\.mp4$/.test(s)) { var i = new Image(); i.src = IMG + s; } });   // ready before the first swipe (videos load only when shown)
@@ -539,7 +543,7 @@
     var dots = mText("", x + W / 2 - 100, y + H + 8, 200, { s: 13, lh: 16, align: "center" }); dots.pin = !!pin;
     if (mode === "d") { im.e.ralign = 1; dots.e.ralign = 1; }   // desktop: photo and its arrows move with the right margin on wide screens
     var setI = function (n) { i = (n + imgs.length) % imgs.length; showSlide(imgs[i]); $$("span", dots.n).forEach(function (d, k) { d.style.opacity = k === dotOf(i) ? 1 : .3; }); };
-    if (mode === "d") { dots.e.f = dots.e.f.map(function (f) { return { o: f.o, g: Object.assign({}, f.g, { y: f.g.y + 16 }) }; }); }   // arrows: a little lower than the dots were
+    if (mode === "d") { dots.e.f = dots.e.f.map(function (f) { return { o: f.o, g: Object.assign({}, f.g, { y: f.g.y + 16 }) }; }); moveDots(); }   // arrows: a little lower than the dots were
     /* trackpad: a sideways two-finger swipe over the photo moves through the photos (one step per gesture) */
     var wx = 0, wLock = 0;
     im.n.addEventListener("wheel", function (ev) {
@@ -563,7 +567,7 @@
     drawDots();
     /* a product with colours swaps in that colour's photos */
     var swap = function (arr) { imgs = arr.slice(); imgs.slice(1).forEach(function (s) { if (!/\.mp4$/.test(s)) { var q = new Image(); q.src = IMG + s; } }); drawDots(); setI(0); keepWide(im.n.firstChild); };
-    return { im: im, dots: dots, swap: swap };
+    return Object.assign(api, { im: im, dots: dots, swap: swap });
   }
   /* phone product page: photo (3:4, swipe), name + price, collection + add to cart, description, specs / care / policies */
   function pdpM(id) {
@@ -573,7 +577,12 @@
     $("#crumb").style.display = "none";
     /* phone: one column. desktop: the photo stays put on the right, the text column on the left scrolls */
     var W = isD ? D.heroW : 362, H = isD ? D.heroH : W * 5 / 4, ix = isD ? D.right - W : 20, iy = isD ? D.heroBot - H : M2.logoBot + ST() + M2.m;
-    var OI = p.options && p.options.images, hc = heroCarousel(OI && OI[p.options.values[0]] ? OI[p.options.values[0]] : p.images, ix, iy, W, H, isD);
+    /* desktop: portrait photos first, then landscape ones, so the layout switches only once while browsing */
+    var landOf = function (src) { var d = (C.dims || {})[src]; return d && d[0] > d[1] * 0.95 && !/^cut-/.test(src) ? 1 : 0; };   // square-ish shots count as wide, so they are shown whole
+    var order = function (arr) { if (!isD || !arr.length) return arr; var f0 = landOf(arr[0]); return arr.map(function (s0, k) { return [s0, k]; }).sort(function (a, b) { return (landOf(a[0]) !== f0) - (landOf(b[0]) !== f0) || a[1] - b[1]; }).map(function (q) { return q[0]; }); };
+    var OI = p.options && p.options.images;
+    if (OI && isD) { var OI2 = {}; Object.keys(OI).forEach(function (k) { OI2[k] = order(OI[k]); }); OI = OI2; }
+    var hc = heroCarousel(OI && OI[p.options.values[0]] ? OI[p.options.values[0]] : order(p.images), ix, iy, W, H, isD);
     var L0 = isD ? D.bodyX : 20, CW = isD ? D.bodyW : 362, R0 = L0 + CW;
     var opt = p.options ? p.options.values[0] : "", iqA = null, optExtra = 0;
     var inqHref = function () { return C.links.whatsapp + "?text=" + encodeURIComponent("Hi João! I’m interested in the " + pTitle(p) + (opt ? " (" + opt + ")" : "") + "."); };
@@ -584,13 +593,21 @@
     if (isD) {
       /* desktop: photo fixed on the right; price + ADD TO CART pinned just left of it, level with its bottom edge;
          the text column ends on the same line, the details below it come up as you scroll */
-      var RX = ix - D.capGap, BW = 230, by = D.heroBot;
-      if (!p.soldOut && !p.price) { var iq = mText('<a href="' + inqHref() + '" target="_blank" rel="noopener"><u>INQUIRE</u></a>', RX - BW, by - 24, BW, { s: 15, lh: 24 }); iq.n.style.textAlign = "right"; iq.pin = true; iqA = $("a", iq.n); by -= 24 + 14; }
-      else if (!p.soldOut) { var btn = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', RX - 150, by - 34, 150, { s: 15, lh: 34 }); btn.n.classList.add("atc", "atc2", "atcd"); btn.pin = true; go(btn, function () { cartAdd(id, opt); }); by -= 34 + 16; }
-      var pr = mText(p.soldOut ? "<i>out of stock</i>" : p.price ? "$" + p.price : "", RX - BW, 0, BW, { s: p.soldOut ? 18 : 24, lh: p.soldOut ? 27 : 30 }); pr.n.style.textAlign = "right";
-      setGeo(pr, RX - BW, by - pr.n.offsetHeight, BW); pr.pin = true; by -= pr.n.offsetHeight + 14;
-      [iq, btn, pr].forEach(function (q) { if (q) q.e.ralign = 1; });
-      if (optHtml) { var op = mText(optHtml, RX - BW, 0, BW, { s: 12, lh: 22 }); op.e.ralign = 1; op.n.style.textTransform = "uppercase"; op.n.style.whiteSpace = "normal"; op.n.style.textAlign = "right"; setGeo(op, RX - BW, by - op.n.offsetHeight, BW); op.pin = true; wireOpts(op); }
+      /* price block: beside a portrait photo (left of it, level with its bottom); above a landscape one (right-aligned to it) */
+      var BW = 230, iq = null, btn = null, op = null;
+      if (!p.soldOut && !p.price) { iq = mText('<a href="' + inqHref() + '" target="_blank" rel="noopener"><u>INQUIRE</u></a>', 0, 0, BW, { s: 15, lh: 24 }); iq.n.style.textAlign = "right"; iqA = $("a", iq.n); }
+      else if (!p.soldOut) { btn = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', 0, 0, 150, { s: 15, lh: 34 }); btn.n.classList.add("atc", "atc2", "atcd"); go(btn, function () { cartAdd(id, opt); }); }
+      var pr = mText(p.soldOut ? "<i>out of stock</i>" : p.price ? "$" + p.price : "", 0, 0, BW, { s: p.soldOut ? 18 : 24, lh: p.soldOut ? 27 : 30 }); pr.n.style.textAlign = "right";
+      if (optHtml) { op = mText(optHtml, 0, 0, BW, { s: 12, lh: 22 }); op.n.style.textTransform = "uppercase"; op.n.style.whiteSpace = "normal"; op.n.style.textAlign = "right"; wireOpts(op); }
+      var placePrice = function (RX, by) {
+        if (iq) { setGeo(iq, RX - BW, by - 24, BW); by -= 24 + 14; }
+        if (btn) { setGeo(btn, RX - 150, by - 34, 150); by -= 34 + 16; }
+        setGeo(pr, RX - BW, by - pr.n.offsetHeight, BW); by -= pr.n.offsetHeight + 14;
+        if (op) setGeo(op, RX - BW, by - op.n.offsetHeight, BW);
+        [iq, btn, pr, op].forEach(function (q) { if (q) { q.e.ralign = 1; q.pin = true; } });
+      };
+      placePrice(ix - D.capGap, D.heroBot);
+      hc.onBox = function (land, r) { if (land) placePrice(r.x + r.w, r.y - 16); else placePrice(r.x - D.capGap, D.heroBot); };
       // left column, measured, then placed so the description's last line sits on the photo's bottom line
       var tt = mText(pTitle(p), L0, 0, CW, { s: 18, lh: 27 }), cl = col ? mText('<a class="go" data-to="c-' + col.handle + '">' + col.label.replace(/ 26$/, " 2026") + "</a>", L0, 0, CW, { s: 13, lh: 16 }) : null;
       var d = p.desc ? mText(p.desc, L0, 0, CW, { s: 15, lh: 23, align: "justify" }) : null, dh = d ? d.n.offsetHeight + 36 : 0;
