@@ -65,7 +65,7 @@ window.JCVD = {
         { product: "018", img: "cut-018.webp", x: 17, y: 8, w: 159, h: 120, lx: 33, ly: 137 },
         { product: "017", img: "cut-017.webp", x: 209, y: 0, w: 168, h: 124, lx: 225, ly: 138 },
         { product: "016", img: "cut-volta-007.webp", x: 32, y: 190, w: 129, h: 225, lx: 33, ly: 424 },
-        { product: "keychain", img: "cut-keychain.webp", x: 250, y: 223, w: 86, h: 192, lx: 225, ly: 424 }
+        { product: "keychain", img: "cut-keychain.webp", x: 259, y: 223, w: 68, h: 192, lx: 225, ly: 424 }
       ] },
     { handle: "primavera-2026", label: "PRIMAVERA 26", heroes: ["hero-primavera-1.jpg", "hero-primavera-2.jpg", "hero-primavera-3.jpg", "hero-primavera-4.jpg", "hero-primavera-5.jpg", "hero-primavera-6.jpg", "hero-primavera-7.jpg", "hero-primavera-8.jpg"],
       desc: "My début collection. Introducing the Carta and Volta handbags, with three one-of-a-kind pieces made with LaVeg — cotton coated in natural latex — and adorned with bespoke ceramics by artist Nathalyn Nunoo.",
@@ -81,7 +81,7 @@ window.JCVD = {
       released: "",
       pieces: [
         { product: "archive-beanie", img: "cut-beanie-tbr.webp", x: 33, y: 35, w: 160, h: 151, lx: 33, ly: 200 },
-        { product: "archive-drive", img: "cut-usb-v.webp", x: 280, y: 0, w: 34, h: 186, lx: 250, ly: 200 }
+        { product: "archive-drive", img: "cut-drive.webp", x: 222, y: 85, w: 150, h: 101, lx: 250, ly: 200 }
       ] },
     { handle: "eie", label: "eie.", partner: "eie", heroes: ["hero-eie.jpg", "hero-eie-2.jpg", "hero-eie-3.jpg", "hero-eie-4.jpg"],
       desc: "This designer-led brand produces wearable artifacts made with Brazilian metals, stones, glass, and organic matter. The two founders handmake the entire production in small batches with a lot of care, desire, e um pouquinho de maldade. I’m proud to bring eie. from Belo Horizonte to the global market.",
@@ -163,7 +163,7 @@ window.JCVD = {
       desc: "This Carta was released as part of my debut handbag collection, Primavera 2026. The first iteration of the Carta, it is made with LaVeg and features bespoke ceramics by artist Nathalyn Nunoo. I handmade this one in my Brooklyn studio, using LaVeg produced in Brazil.", materials: "Body: 100% LaVeg (cotton coated in natural latex).<br>Lining: 100% silk.<br>Hardware: stainless steel and zinc.<br>Charms and strap cuff: stoneware ceramic with oxide glaze.<br><br>LaVeg is a sustainable material made in Brazil by coating recycled cotton with natural latex, the sap extracted from native rubber trees.", dimensions: "10” L x 7” H x 4” W / 25.4 cm L x 17.8 cm H x 10.2 cm W", care: "laveg" },
     "keychain": { num: "", name: "keychain", collection: "outono-2026", price: 0, soldOut: true, images: ["keychain-1.jpg", "keychain-2.jpg", "keychain-3.jpg"],
       desc: "These keychains are all one of a kind. Each is anchored by the JCVD logo attached to a mini carabiner and combines natural and human-made materials, including seeds, natural latex, fish scales, seashells, rocks, stainless steel, and glass beads.", materials: "Seeds, natural latex, fish scales, seashells, rocks, stainless steel, and glass beads.", dimensions: "", care: "handle" },
-    "archive-drive": { num: "", name: "ARCHIVE DRIVE", collection: "arewa", price: 30, soldOut: false, images: ["cut-usb-v.webp"],
+    "archive-drive": { num: "", name: "ARCHIVE DRIVE", collection: "arewa", price: 30, soldOut: false, images: ["drive-1.jpg"],
       desc: "This flash drive holds artist Arewà Basit’s archive, including never-before-seen footage from her music process, as well as her full EP, Archive. Engraved with the artist’s name and “Archive,” it has 16 GB of capacity and dual USB-A and USB-C ports.", materials: "", dimensions: "2” L / 5.1 cm L", care: "" },
     "archive-beanie": { num: "", name: "ARCHIVE BEANIE", collection: "arewa", price: 45, soldOut: false, images: ["cut-beanie.webp"],
       desc: "These one-of-a-kind beanies were hand-printed using latex, creating unique organic prints. They were part of Arewà Basit’s first-ever merch drop. One size fits all.", materials: "100% acrylic knit.", dimensions: "", care: "handwash",

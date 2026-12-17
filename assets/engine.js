@@ -41,7 +41,9 @@
   new MutationObserver(function () { stagefix.className = "layer " + stage.className.replace(/\b(layer|native)\b/g, "").trim(); }).observe(stage, { attributes: true, attributeFilter: ["class"] });
 
   /* the height that is really visible (in-app browsers report toolbars and overlays differently) */
+  function zoomed() { return !!(window.visualViewport && window.visualViewport.scale > 1.01); }   // the visitor pinched in
   function viewH() {
+    if (zoomed()) return document.documentElement.clientHeight;   // pinch-zoom: keep the page's own size, don't re-lay it out
     var h = [window.innerHeight, document.documentElement.clientHeight || 1e9];
     if (window.visualViewport) h.push(window.visualViewport.height);
     return Math.min.apply(null, h.filter(function (v) { return v > 100; }));
@@ -57,10 +59,11 @@
     SAFE.t = t; SAFE.b = ig ? Math.max(b, 16) : safari ? Math.max(b, 88) : Math.max(b, 24);
   }
   function ST() { return mode === "m" ? SAFE.t / scale : 0; }
-  function pickMode() { return window.innerWidth <= 760 ? "m" : "d"; }
+  function vwNow() { return document.documentElement.clientWidth || window.innerWidth; }   // layout width: unaffected by pinch-zoom
+  function pickMode() { return vwNow() <= 760 ? "m" : "d"; }
   function layout() {
     mode = pickMode(); measureSafe();
-    var D = DESIGN[mode], vw = window.innerWidth, vh = viewH();
+    var D = DESIGN[mode], vw = vwNow(), vh = viewH();
     /* phone side margins: the whole 402-wide layout sits PADX in from each screen edge (20 + 10 = 30 design units),
        so logo, photos, text and footer all keep their alignment; full-width pieces (logo strip) still run edge to edge */
     PADX = mode === "m" ? 10 : 0;
@@ -71,7 +74,7 @@
     HGEN++;
     [stage, stagefix, chrome].forEach(function (l) {
       l.style.width = (D.W + EX + (l === chrome ? 0 : 2 * PADX)) + "px"; l.style.height = (vh / scale) + "px";
-      var vo = window.visualViewport ? window.visualViewport.offsetTop : 0;   // follow the visible area if the browser pans it
+      var vo = window.visualViewport && !zoomed() ? window.visualViewport.offsetTop : 0;   // follow the visible area if the browser pans it (not while pinch-zoomed)
       l.style.transform = "translate(" + (l === chrome ? PADX * scale : 0) + "px," + ((l === chrome ? OY * scale : 0) + vo) + "px) scale(" + scale + ")";
     });
     syncStage();
@@ -717,7 +720,7 @@
   }
   function syncStage() {
     if (!stage.classList.contains("native")) {
-      var vo = window.visualViewport ? window.visualViewport.offsetTop : 0;
+      var vo = window.visualViewport && !zoomed() ? window.visualViewport.offsetTop : 0;
       stage.style.transform = "translate(0," + vo + "px) scale(" + scale + ")"; stage.style.height = (viewH() / scale) + "px"; return;
     }
     var sp = $("#spacer"); stage.style.transform = "scale(" + scale + ")";
@@ -1559,7 +1562,8 @@
     });
   })();
   var rt;
-  function onResize() { clearTimeout(rt); rt = setTimeout(function () { var m0 = mode; layout(); if (m0 !== mode) go_(false); else {
+  function onResize() { clearTimeout(rt); rt = setTimeout(function () { if (zoomed()) return;   // pinch-zoom is the visitor magnifying: leave the layout locked
+    var m0 = mode; layout(); if (m0 !== mode) go_(false); else {
     menuPose(current === "home", (parse(here_()).nav || current)); logoPose(current === "home", false);
     if (current === "home" && mode === "m") { window.scrollTo(0, 0); nodes.forEach(function (nd) { nd.dy = HOME_SENT !== null && nd.e.k === "text" ? HOME_SENT - nd.e.f[0].g.y : HOMEDY; }); }
     render(); } }, 120); }
