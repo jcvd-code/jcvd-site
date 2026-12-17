@@ -242,3 +242,11 @@ body.is-m #stage .cardt a { padding: .5em 0; }
 .opt { color: var(--grey); } .opt.on { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .osep { color: var(--grey); }
 #cartbtn svg path { stroke-width: 1; vector-effect: non-scaling-stroke; }   /* same line weight as the case-study arrows/x */
+/* desktop photo carousels: thin arrows under the photo (same line weight as the case-study arrows) */
+.harr { display: inline-grid; place-items: center; width: 22px; height: 26px; margin: 0 9px; color: #111; position: relative; cursor: pointer; }
+.harr::after { content: ""; position: absolute; inset: -10px -10px; }
+.harr:hover { opacity: .6; }
+.harr svg path { stroke-width: 1; vector-effect: non-scaling-stroke; }
+.atcd span { padding-left: 14px; letter-spacing: .01em; }
+.polx { cursor: pointer; display: flex; justify-content: flex-end; }
+.carouselimg { touch-action: pan-y; }

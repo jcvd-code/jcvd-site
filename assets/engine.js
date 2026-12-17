@@ -200,11 +200,11 @@
     "JCVD is now a design": "Now, JCVD is a multidisciplinary design studio. My practice flows between designer brand, international showroom, and sourcing and production agency. Ultimately, I’m working to bring Brazil to the world, e o mundo de volta ao Brasil.<br><br><a class=\"go\" data-to=\"contact\"><u>Bora nessa juntos?</u></a>",
     "With a focus on": "With a focus on accessories, I design products for the JCVD brand and for select global clients. My design philosophy is inspired by Brazilian modernism and anchored by my research on sustainable biomaterials. Every product I create values the people involved in its supply chain and the raw beauty of nature’s imperfections.",
     "Each one of my projects": "When I say I’m a designer, I don’t mean I just create products. I design production systems, partnership structures, and everything my clients need to solve their creative or commercial challenges. From producing a fashion show to curating an exhibit or setting up international distribution, my projects aim to find that sweet spot where a beautiful image meets an even better story.<br><br><a class=\"go\" data-to=\"contact\"><u>Reach out</u></a> to explore a custom project.",
-    "explore collections": "<u>Explore collections.</u>",
+    "explore collections": "<a class=\"go\" data-to=\"contact\"><u>Reach out to inquire about custom products.</u></a><br><br><u>Explore past collections.</u>",
     "Artistic collaboration": "Artistic collaboration is a core part of the JCVD universe. My partner products span pieces that I designed for select clients, as well as work from Brazilian designers who trust me to share their art with the world."
   };
   var SYS = {
-    d: { menuTop: 140.7, menuBot: 220.6, heroW: 504, heroH: 630, right: 1362, capW: 220, m: 60, l: 120, bodyX: 72, bodyW: 260 },
+    d: { menuTop: 140.7, menuBot: 220.6, heroW: 453, heroH: 566, heroBot: 790, right: 1362, capW: 150, capGap: 24, m: 60, l: 120, bodyX: 72, bodyW: 376 },   // desktop: wide text column, its last line level with the photo's bottom edge
     m: { logoBot: 58, x: 20, heroW: 362, m: 24, l: 56, capW: 220, bodyW: 362 }
   };
   function landing(name) {
@@ -219,7 +219,7 @@
     var r0 = rectOf(im.e, im.e.f[0].g), oldBodyTop = body.length ? body[0].e.f[0].g.y : r0[3];
     var oldBodyBot = body.reduce(function (a, nd) { var g = nd.e.f[0].g; return Math.max(a, g.y + (g.h || 0)); }, oldBodyTop);
     // 1. hero: fixed 4:5 box, each scroll frame keeps its own offset from the first
-    var top = isD ? Y.menuTop : Y.logoBot + ST() + Y.m, W = Y.heroW, H = isD ? Y.heroH : W * 5 / 4;
+    var top = isD ? Y.heroBot - Y.heroH : Y.logoBot + ST() + Y.m, W = Y.heroW, H = isD ? Y.heroH : W * 5 / 4;
     var x0 = isD ? Y.right - W : Y.x;
     im.e = Object.assign({}, im.e, { ralign: isD ? 1 : 0, f: im.e.f.map(function (f) { var r = rectOf(im.e, f.g), dx = r[0] - r0[0], dy = r[1] - r0[1];
       return { o: f.o, g: { c0: x0 + dx, c1: top + dy, c2: x0 + W + dx, c3: top + H + dy, cx: x0 + W / 2 + dx, cy: top + H / 2 + dy, w: W, h: H, r: 0 } }; }) });
@@ -231,7 +231,7 @@
       cap.n.innerHTML = L.capHtml; cap.n.style.whiteSpace = "normal"; cap.wfix = Y.capW; cap.n.style.width = Y.capW + "px";
       cap.n.style.textAlign = isD ? "right" : "left"; cap.n.classList.remove("j", "c", "r");
       if (!isD) { cap.n.style.fontSize = "15px"; cap.n.style.lineHeight = "22px"; }   // phone: captions one step under the text
-      var cy = isD ? top : top + H + Y.m, cx = isD ? x0 - Y.m - Y.capW : Y.x, c0 = cap.e.f[0].g;
+      var cy = isD ? top : top + H + Y.m, cx = isD ? x0 - Y.capGap - Y.capW : Y.x, c0 = cap.e.f[0].g;
       cap.e = Object.assign({}, cap.e, { txt: cap.n.textContent, noanchor: 1, capbot: undefined, capimg: undefined, ralign: isD ? 1 : 0, f: cap.e.f.map(function (f, k) { var r = rectOf(im.e, im.e.f[k].g);
         return { o: f.o, g: Object.assign({}, f.g, { x: cx, y: cy + (r[1] - top), w: Y.capW }) }; }) });
       cap.dy = 0; cap.anchor = im; cap.push = 0;
@@ -240,6 +240,10 @@
     }
     // 3. body column, paragraphs one blank line apart
     var yy = isD ? Y.menuBot + Y.l : capBot + Y.l, bx = isD ? Y.bodyX : (402 - Y.bodyW) / 2;
+    if (isD) {   // desktop: the whole text is on screen at load, its last line level with the photo's bottom edge
+      var tot = 0; body.forEach(function (nd, i) { nd.n.style.width = Y.bodyW + "px"; nd.n.style.whiteSpace = "normal"; tot += nd.n.offsetHeight + (i ? (body[i - 1].e.lh || 23) : 0); });
+      yy = Math.max(Y.menuBot + Y.m, Y.heroBot - tot);
+    }
     body.forEach(function (nd, i) {
       nd.wfix = Y.bodyW; nd.n.style.width = Y.bodyW + "px"; nd.n.style.whiteSpace = "normal"; nd.n.classList.add("j"); nd.anchor = null;
       nd.e = Object.assign({}, nd.e, { noanchor: 1, f: nd.e.f.map(function (f) { return { o: f.o, g: Object.assign({}, f.g, { x: bx, w: Y.bodyW }) }; }) });
@@ -255,7 +259,16 @@
     if (!rest.length) return;
     var restTop = Math.min.apply(null, rest.map(function (nd) { return rectOf(nd.e, nd.e.f[0].g)[1]; }));
     var shift = isD ? 0 : bodyBot + Y.l - restTop;
-    if (isD && name === "partners") shift = 699 - restTop;   // desktop: the partner list rests where the Products collection list rests
+    if (isD && name === "partners") {   // desktop: the partner list sits one step under the text, the list's last line level with the photo's bottom
+      var restBot = Math.max.apply(null, rest.map(function (nd) { return rectOf(nd.e, nd.e.f[0].g)[1] + (nd.e.k === "text" ? nd.n.offsetHeight : 0); }));
+      var up = (restBot - restTop) + Y.m; body.forEach(function (nd) { nd.dy -= up; }); bodyBot -= up;
+      shift = bodyBot + Y.m - restTop;
+    }
+    if (isD && name === "products") {   // desktop: the collection list arrives with the scroll and rests with its last line level with the photo's bottom
+      var L = cum.length - 1, lst = rest.filter(function (nd) { return nd.e.k === "text" && !/^JCVD, LLC/.test(nd.e.txt || "") && nd.e.f[Math.min(L, nd.e.f.length - 1)].o > 0.5; });
+      if (lst.length) { var lb = Math.max.apply(null, lst.map(function (nd) { return rectOf(nd.e, nd.e.f[Math.min(L, nd.e.f.length - 1)].g)[1] + (nd.dy || 0) + nd.n.offsetHeight + (/^PARTNER PRODUCTS$/.test(nd.e.txt || "") ? 2 * (nd.e.lh || 23) : 0); }));   // (the list gains two lines later, see relabelPush)
+        var dd = Y.heroBot - lb; lst.forEach(function (nd) { nd.dy = (nd.dy || 0) + dd; }); }
+    }
     if (isD && name === "projects") { stackD(im, cap, rest, top, H, Y); return; }
     if (isD && name !== "partners") return;        // desktop: later sections arrive with the scroll, as drawn
     rest.forEach(function (nd) { nd.dy = (nd.dy || 0) + shift; });
@@ -273,7 +286,7 @@
         lst.forEach(function (nd) { var g = nd.e.f[0].g; setGeo(nd, Y.x, topOf(nd), g.w); nd.dy = (nd.dy || 0); });   // on the left margin, like everything else
         var lt = Math.min.apply(null, lst.map(topOf)), lb = Math.max.apply(null, lst.map(botOf)), bt = topOf(body[0]);
         if (name === "products") {      // "Explore collections." sits one large step under the text and leads to the list
-          var exn = mText("<u>Explore collections.</u>", Y.x, bodyBot + Y.l, 200, { ref: body[0] });   // moves with the text
+          var exn = mText('<a class="go" data-to="contact"><u>Reach out to inquire about custom products.</u></a><br><br><u>Explore past collections.</u>', Y.x, bodyBot + Y.l, Y.bodyW, { ref: body[0] });   // moves with the text
           EXPLORE.node = exn; exn.n.style.transition = "opacity .45s";
           go(exn, function () { scrollToY((EXPLORE.y - SYS.m.logoBot - ST() - SYS.m.l) * scale); });   // the list lands under the logo
         }
@@ -386,31 +399,54 @@
     var isD = mode === "d", M2 = SYS.m, D = SYS.d;
     nodes.forEach(function (nd) { nd.hidden = true; }); cum = cum.map(function () { return 0; });   // built page: plain scrolling
     $("#crumb").style.display = "none";
-    var y, tx = isD ? D.bodyX : 20, tw = isD ? D.bodyW + 40 : 362;
-    var top = isD ? D.menuTop : M2.logoBot + ST() + M2.m;
+    if (isD) return collectionD(col);
+    var y, tx = 20, tw = 362;
+    var top = M2.logoBot + ST() + M2.m;
     var heroBot = top;
     if (col.heroes.length) {
-      var W = isD ? D.heroW : 362, H = W * 5 / 4, hx = isD ? D.right - W : 20;
+      var W = 362, H = W * 5 / 4, hx = 20;
       var car = heroCarousel(col.heroes, hx, top, W, H);
       heroBot = top + H + 40;                       // the dots sit in this gap
     }
-    // title + description: phone under the photo, desktop in the text column under the menu
-    y = isD ? D.menuBot + D.l : heroBot;
+    // title + description under the photo
+    y = heroBot;
     var t = mText(col.label, tx, y, tw, { s: 13, lh: 19.5 }); y += 19.5 + M2.m;
     var d = mText(col.desc + (col.released ? "<br><br>" + col.released : ""), tx, y, tw, { s: 15, lh: 23, align: "justify" }); y += d.n.offsetHeight;
-    // the products, hand-placed as drawn (desktop: the same arrangement, larger, under the photo)
-    var k = isD ? 1.6 : 1, x0 = isD ? D.right - 402 * k : 0;
-    var base = isD ? (col.heroes.length ? heroBot + D.l - 40 : top) : y + M2.l;
-    var bot = isD ? Math.max(y, heroBot) : y;
+    // the products, hand-placed as drawn
+    var base = y + M2.l, bot = y;
+    col.pieces.forEach(function (pc) {
+      var p = C.products[pc.product]; if (!p) return;
+      var im = mImg(pc.img, pc.x, base + pc.y, pc.w, pc.h); im.n.firstChild.style.objectFit = "contain"; im.n.firstChild.alt = pTitle(p);
+      var lab = mText('<span class="pn">' + pTitle(p) + "</span><br><i>" + (p.soldOut ? "out of stock" : p.price ? "$" + p.price : "price on request") + "</i>", pc.lx, base + pc.ly, 170, { s: 12, lh: 18 });
+      lab.n.classList.add("plabel");
+      var to = function () { nav("product-" + pc.product); }; go(im, to); go(lab, to);
+      bot = Math.max(bot, base + pc.y + pc.h, base + pc.ly + 2 * 18);
+    });
+    footerM(bot + M2.l);
+  }
+  /* desktop collection / partner page: the text stays put on the left, its last line level with the photo's bottom edge;
+     on the right the photos scroll up and the products follow, the last row ending on that same line */
+  var COLEND = 0;
+  function collectionD(col) {
+    var D = SYS.d, tx = D.bodyX, tw = D.bodyW, bot = D.heroBot;
+    var top = bot - D.heroH, W = D.heroW, hx = D.right - W, y;
+    if (col.heroes.length) heroCarousel(col.heroes, hx, top, W, D.heroH);
+    // text, measured, then placed so its last line sits on the bottom line
+    var d = mText(col.desc + (col.released ? "<br><br>" + col.released : ""), tx, 0, tw, { s: 15, lh: 23, align: "justify" });
+    var dh = d.n.offsetHeight, ty = bot - dh;
+    setGeo(d, tx, ty, tw); d.wfix = tw; d.n.classList.add("j"); d.pin = true;
+    var t = mText(col.label, tx, ty - 19.5 - 24, tw, { s: 13, lh: 19.5 }); t.pin = true;
+    // products: the phone arrangement, larger, starting one step under the photo's arrows
+    var k = 1.5, x0 = D.right - 402 * k, base = (col.heroes.length ? bot + 60 + D.l : top), end = base;
     col.pieces.forEach(function (pc) {
       var p = C.products[pc.product]; if (!p) return;
       var im = mImg(pc.img, x0 + pc.x * k, base + pc.y * k, pc.w * k, pc.h * k); im.n.firstChild.style.objectFit = "contain"; im.n.firstChild.alt = pTitle(p);
-      var lab = mText('<span class="pn">' + pTitle(p) + "</span><br><i>" + (p.soldOut ? "out of stock" : p.price ? "$" + p.price : "price on request") + "</i>", x0 + pc.lx * k, base + pc.ly * k, 170 * k, { s: isD ? 13 : 12, lh: isD ? 19.5 : 18 });
+      var lab = mText('<span class="pn">' + pTitle(p) + "</span><br><i>" + (p.soldOut ? "out of stock" : p.price ? "$" + p.price : "price on request") + "</i>", x0 + pc.lx * k, base + pc.ly * k, 170 * k, { s: 15, lh: 22 });
       lab.n.classList.add("plabel");
       var to = function () { nav("product-" + pc.product); }; go(im, to); go(lab, to);
-      bot = Math.max(bot, base + (pc.y + pc.h) * k, base + pc.ly * k + 2 * (isD ? 19.5 : 18));
+      end = Math.max(end, base + (pc.y + pc.h) * k, base + pc.ly * k + 2 * 22);
     });
-    if (!isD) footerM(bot + M2.l);
+    COLEND = Math.max(0, end - bot);                // the page scrolls until the last row rests on the bottom line
   }
   var EXPLORE = { y: null, node: null };
   /* scripted scroll, clamped to the page: in-app browsers (iOS web views) can otherwise pan the whole view past the end */
@@ -434,9 +470,9 @@
     var t = mText("Artistic collaboration is a core part of the JCVD universe. My partner products span pieces that I designed for select clients, as well as work from Brazilian designers who trust me to share their art with the world.", M2.x, y, 362, { align: "justify" }); y += t.n.offsetHeight;
     var list = C.collections.filter(function (c) { return c.partner; }).map(function (c) { return '<a class="go" data-to="p-' + c.handle + '">' + c.label + "</a>"; }).join("<br>") + '<br><br><a class="go" data-to="products">JCVD PRODUCTS</a>';
     var ln = mText(list, M2.x, 0, 260); var lh = ln.n.offsetHeight;
-    var ly = Math.max(y + 2 * M2.l, viewH() / scale - lh - 150);   // the list sits near the bottom of the first screen, as drawn
+    var ly = Math.max(y + 2 * M2.l, viewH() / scale - lh - M2.l - 30 - 8 - 16 - 24);   // list low on the first screen, the footer one standard step under it, resting at the bottom
     setGeo(ln, M2.x, ly, 260); markCurrent(ln.n);
-    footerM(ly + lh + 2 * M2.l);
+    footerM(ly + lh + M2.l);
   }
   /* Policies: shipping, refunds and terms, one after the other, with the privacy policy linked */
   function policiesM() {
@@ -450,7 +486,13 @@
     });
     var pv = mText('<a href="https://checkout.shopify.com/72497823797/policies/38229278773.html?locale=en" target="_blank" rel="noopener"><u>Privacy policy</u></a>', x, y, w, { s: 15, lh: 23 }); y += 23;
     if (!isD) footerM(y + M2.l);
+    // close: back to the exact spot the page was opened from (cart reopened if it came from there)
+    var xb = mText('<svg viewBox="0 0 22 22" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 2l18 18M20 2 2 20"/></svg>', isD ? D.right - 22 : 402 - M2.x - 22, isD ? D.menuTop - 2 : M2.logoBot + ST() + M2.m - 2, 22, { s: 13, lh: 22 });
+    xb.pin = true; xb.n.classList.add("polx"); xb.n.setAttribute("role", "button"); xb.n.setAttribute("aria-label", "Close policies");
+    go(xb, closePolicies);
   }
+  var RET = null;   // where the policies page was opened from
+  function closePolicies() { if (RET) history.back(); else nav("products"); }
   /* product title as written in the sheet: number + name */
   function pTitle(p) { return p.num ? p.num + " " + p.name : p.name; }
   /* 4:5 photo carousel with dots under it: swipe or tap to move, dots jump */
@@ -473,7 +515,20 @@
     var i = 0, dotOf = function (n) { return imgs.length <= 3 ? n : n === 0 ? 0 : n === imgs.length - 1 ? 2 : 1; };
     var dots = mText("", x + W / 2 - 100, y + H + 8, 200, { s: 13, lh: 16, align: "center" }); dots.pin = !!pin;
     var setI = function (n) { i = (n + imgs.length) % imgs.length; showSlide(imgs[i]); $$("span", dots.n).forEach(function (d, k) { d.style.opacity = k === dotOf(i) ? 1 : .3; }); };
+    if (mode === "d") { dots.e.f = dots.e.f.map(function (f) { return { o: f.o, g: Object.assign({}, f.g, { y: f.g.y + 16 }) }; }); }   // arrows: a little lower than the dots were
+    /* trackpad: a sideways two-finger swipe over the photo moves through the photos (one step per gesture) */
+    var wx = 0, wLock = 0;
+    im.n.addEventListener("wheel", function (ev) {
+      if (imgs.length < 2 || Math.abs(ev.deltaX) <= Math.abs(ev.deltaY)) return;
+      ev.preventDefault(); var now = performance.now(); if (now < wLock) return;
+      wx += ev.deltaX; if (Math.abs(wx) > 40) { setI(i + (wx > 0 ? 1 : -1)); wx = 0; wLock = now + 600; }
+    }, { passive: false });
     var drawDots = function () {
+      if (mode === "d") {   // desktop: arrows under the photo instead of dots
+        dots.n.innerHTML = imgs.length < 2 ? "" : '<button type="button" class="harr" data-d="-1" aria-label="Previous photo">' + chev("M12 2 2 12l10 10") + '</button><button type="button" class="harr" data-d="1" aria-label="Next photo">' + chev("M2 2l10 10L2 22") + "</button>";
+        $$("button", dots.n).forEach(function (bt) { bt.addEventListener("click", function (ev) { ev.stopPropagation(); setI(i + +bt.dataset.d); }); });
+        return;
+      }
       dots.n.innerHTML = imgs.length < 2 ? "" : imgs.slice(0, Math.min(3, imgs.length)).map(function (s, k) { return '<span data-k="' + k + '" style="opacity:' + (k ? .3 : 1) + '">•</span>'; }).join("&nbsp;&nbsp;&nbsp;");
       $$("span", dots.n).forEach(function (d) { d.style.cursor = "pointer"; d.addEventListener("click", function (ev) { ev.stopPropagation(); var k = +d.dataset.k; setI(imgs.length <= 3 ? k : k === 0 ? 0 : k === 2 ? imgs.length - 1 : (dotOf(i) === 1 && i < imgs.length - 2 ? i + 1 : 1)); }); });
     };
@@ -493,26 +548,46 @@
     nodes.forEach(function (nd) { nd.hidden = true; }); cum = cum.map(function () { return 0; });   // built page: plain scrolling
     $("#crumb").style.display = "none";
     /* phone: one column. desktop: the photo stays put on the right, the text column on the left scrolls */
-    var W = isD ? D.heroW : 362, H = W * 5 / 4, ix = isD ? D.right - W : 20, iy = isD ? D.menuTop : M2.logoBot + ST() + M2.m;
+    var W = isD ? D.heroW : 362, H = isD ? D.heroH : W * 5 / 4, ix = isD ? D.right - W : 20, iy = isD ? D.heroBot - H : M2.logoBot + ST() + M2.m;
     var OI = p.options && p.options.images, hc = heroCarousel(OI && OI[p.options.values[0]] ? OI[p.options.values[0]] : p.images, ix, iy, W, H, isD);
-    var L0 = isD ? D.bodyX : 20, CW = 362, R0 = L0 + CW;
-    var y = isD ? D.menuBot + D.l : iy + H + 40;
-    mText(pTitle(p), L0, y, 280, { s: 18, lh: 27 });
-    if (col) mText('<a class="go" data-to="c-' + col.handle + '">' + col.label.replace(/ 26$/, " 2026") + "</a>", L0, y + 29, 200, { s: 13, lh: 16 });
-    var pr = mText(p.soldOut ? "<i>out of stock</i>" : p.price ? "$" + p.price : "<i>price on request</i>", R0 - 160, y + 27, 160, { s: 13, lh: 19.5 }); pr.n.style.textAlign = "right";
+    var L0 = isD ? D.bodyX : 20, CW = isD ? D.bodyW : 362, R0 = L0 + CW;
     var opt = p.options ? p.options.values[0] : "", iqA = null, optExtra = 0;
     var inqHref = function () { return C.links.whatsapp + "?text=" + encodeURIComponent("Hi João! I’m interested in the " + pTitle(p) + (opt ? " (" + opt + ")" : "") + "."); };
-    if (p.options && !p.soldOut) {   // variants: a row of choices under the collection name; the picked one is dark and underlined
-      var op = mText(p.options.values.map(function (v, i) { return '<a class="go opt' + (i ? "" : " on") + '" data-v="' + v + '" style="white-space:nowrap">' + v + "</a>"; }).join('<span class="osep"> · </span>'), L0, y + 80, CW, { s: 12, lh: 24 });   // choices start under the ADD TO CART button
-      op.n.style.textTransform = "uppercase"; op.n.style.whiteSpace = "normal"; optExtra = op.n.offsetHeight + 10;
-      $$("a", op.n).forEach(function (a) { a.addEventListener("click", function (ev) { ev.stopPropagation(); opt = a.dataset.v; $$("a", op.n).forEach(function (b) { b.classList.toggle("on", b === a); }); if (iqA) iqA.href = inqHref(); if (OI && OI[opt] && hc.swap) hc.swap(OI[opt]); }); });
+    var wireOpts = function (op) { $$("a", op.n).forEach(function (a) { a.addEventListener("click", function (ev) { ev.stopPropagation(); opt = a.dataset.v; $$("a", op.n).forEach(function (b) { b.classList.toggle("on", b === a); }); if (iqA) iqA.href = inqHref(); if (OI && OI[opt] && hc.swap) hc.swap(OI[opt]); }); }); };
+    var optHtml = p.options && !p.soldOut ? p.options.values.map(function (v, i) { return '<a class="go opt' + (i ? "" : " on") + '" data-v="' + v + '" style="white-space:nowrap">' + v + "</a>"; }).join('<span class="osep"> · </span>') : "";
+    var y, parts = [["MATERIALS", p.materials], ["DIMENSIONS", p.dimensions], ["CARE", (C.care || {})[p.care]], ["SHIPPING", C.shippingNote]].filter(function (q) { return q[1]; });
+    var accHtml = '<div class="acc">' + parts.map(function (q, k) { return '<a class="go" data-acc="' + k + '">' + q[0] + '</a><div class="accb"><div><p>' + q[1] + "</p></div></div>"; }).join("") + "</div>";   // headings are labels (13); the text inside is body (15, see .accb p)
+    if (isD) {
+      /* desktop: photo fixed on the right; price + ADD TO CART pinned just left of it, level with its bottom edge;
+         the text column ends on the same line, the details below it come up as you scroll */
+      var RX = ix - D.capGap, BW = 230, by = D.heroBot;
+      if (!p.soldOut && !p.price) { var iq = mText('<a href="' + inqHref() + '" target="_blank" rel="noopener"><u>INQUIRE</u></a>', RX - BW, by - 24, BW, { s: 15, lh: 24 }); iq.n.style.textAlign = "right"; iq.pin = true; iqA = $("a", iq.n); by -= 24 + 14; }
+      else if (!p.soldOut) { var btn = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', RX - 150, by - 34, 150, { s: 15, lh: 34 }); btn.n.classList.add("atc", "atc2", "atcd"); btn.pin = true; go(btn, function () { cartAdd(id, opt); }); by -= 34 + 16; }
+      var pr = mText(p.soldOut ? "<i>out of stock</i>" : p.price ? "$" + p.price : "", RX - BW, 0, BW, { s: p.soldOut ? 18 : 24, lh: p.soldOut ? 27 : 30 }); pr.n.style.textAlign = "right";
+      setGeo(pr, RX - BW, by - pr.n.offsetHeight, BW); pr.pin = true; by -= pr.n.offsetHeight + 14;
+      if (optHtml) { var op = mText(optHtml, RX - BW, 0, BW, { s: 12, lh: 22 }); op.n.style.textTransform = "uppercase"; op.n.style.whiteSpace = "normal"; op.n.style.textAlign = "right"; setGeo(op, RX - BW, by - op.n.offsetHeight, BW); op.pin = true; wireOpts(op); }
+      // left column, measured, then placed so the description's last line sits on the photo's bottom line
+      var tt = mText(pTitle(p), L0, 0, CW, { s: 18, lh: 27 }), cl = col ? mText('<a class="go" data-to="c-' + col.handle + '">' + col.label.replace(/ 26$/, " 2026") + "</a>", L0, 0, CW, { s: 13, lh: 16 }) : null;
+      var d = p.desc ? mText(p.desc, L0, 0, CW, { s: 15, lh: 23, align: "justify" }) : null, dh = d ? d.n.offsetHeight + 36 : 0;
+      y = Math.max(D.menuBot + D.m, D.heroBot - dh - 29 - 16);
+      setGeo(tt, L0, y, CW); if (cl) setGeo(cl, L0, y + 29, CW); y += 29 + 16;
+      if (d) { setGeo(d, L0, y + 36, CW); d.wfix = CW; y += dh; }
+      y += 90;   // the details start under the footer line, out of view until you scroll
+    } else {
+      y = iy + H + 40;
+      mText(pTitle(p), L0, y, 280, { s: 18, lh: 27 });
+      if (col) mText('<a class="go" data-to="c-' + col.handle + '">' + col.label.replace(/ 26$/, " 2026") + "</a>", L0, y + 29, 200, { s: 13, lh: 16 });
+      var prm = mText(p.soldOut ? "<i>out of stock</i>" : p.price ? "$" + p.price : "<i>price on request</i>", R0 - 160, y + 27, 160, { s: 13, lh: 19.5 }); prm.n.style.textAlign = "right";
+      if (optHtml) {   // variants: a row of choices under the collection name; the picked one is dark and underlined
+        var opm = mText(optHtml, L0, y + 80, CW, { s: 12, lh: 24 });   // choices start under the ADD TO CART button
+        opm.n.style.textTransform = "uppercase"; opm.n.style.whiteSpace = "normal"; optExtra = opm.n.offsetHeight + 10; wireOpts(opm);
+      }
+      if (!p.soldOut && !p.price) { var iqm = mText('<a href="' + inqHref() + '" target="_blank" rel="noopener"><u>INQUIRE</u></a>', R0 - 96, y + 53, 96, { s: 12, lh: 20 }); iqm.n.style.textAlign = "right"; iqA = $("a", iqm.n); }
+      else if (!p.soldOut) { var btnm = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', R0 - 120, y + 50, 120, { s: 12, lh: 24 }); btnm.n.classList.add("atc", "atc2"); go(btnm, function () { cartAdd(id, opt); }); }
+      y += 53 + 20 + M2.l + optExtra;   // a long list of colours pushes the text down
+      if (p.desc) { var dm = mText(p.desc, L0, y, CW, { s: 15, lh: 23, align: "justify" }); y += dm.n.offsetHeight + M2.l; }
     }
-    if (!p.soldOut && !p.price) { var iq = mText('<a href="' + inqHref() + '" target="_blank" rel="noopener"><u>INQUIRE</u></a>', R0 - 96, y + 53, 96, { s: 12, lh: 20 }); iq.n.style.textAlign = "right"; iqA = $("a", iq.n); }
-    else if (!p.soldOut) { var btn = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', R0 - 120, y + 50, 120, { s: 12, lh: 24 }); btn.n.classList.add("atc", "atc2"); go(btn, function () { cartAdd(id, opt); }); }
-    y += 53 + 20 + M2.l + optExtra;   // a long list of colours pushes the text down
-    if (p.desc) { var d = mText(p.desc, L0, y, CW, { s: 15, lh: 23, align: "justify" }); y += d.n.offsetHeight + M2.l; }
-    var parts = [["MATERIALS", p.materials], ["DIMENSIONS", p.dimensions], ["CARE", (C.care || {})[p.care]], ["SHIPPING", C.shippingNote]].filter(function (q) { return q[1]; });
-    var acc = mText('<div class="acc">' + parts.map(function (q, k) { return '<a class="go" data-acc="' + k + '">' + q[0] + '</a><div class="accb"><div><p>' + q[1] + "</p></div></div>"; }).join("") + "</div>", L0, y, CW, { s: 13, lh: 19.5 });   // headings are labels (13); the text inside is body (15, see .accb p)
+    var acc = mText(accHtml, L0, y, CW, { s: 13, lh: 19.5 });
     acc.n.classList.add("j");
     var fl = isD ? { push: 0 } : footerM(y + acc.n.offsetHeight + M2.l), h0 = acc.n.offsetHeight;
     var bodies = $$(".accb", acc.n);
@@ -682,6 +757,8 @@
     var last = 0;
     nodes.forEach(function (nd) { var f = nd.e.f[nd.e.f.length - 1]; if (f.o > 0.5 && !nd.hidden && nd.e.k !== "marquee") last = Math.max(last, rectOf(nd.e, f.g)[3] + (nd.dy || 0) + (nd.e.k === "text" ? 6 : 0)); });
     EXTRA = name === "home" ? 0 : Math.max(0, last + 24 - window.innerHeight / scale);
+    if (mode === "d" && COLEND && (name === "collection" || name === "partner")) EXTRA = COLEND;   // desktop collection: ends with the last row on the bottom line
+    COLEND = 0;
     window.__cum = cum; window.__scale = scale; window.__extra = EXTRA;
     $("#spacer").style.height = (window.innerHeight + (cum[cum.length - 1] + EXTRA) * scale) + "px";
     fixEnd();
@@ -696,7 +773,7 @@
     if ((mode !== "m" && !built) || scName === "home") return;
     var bot = 0;
     nodes.forEach(function (nd) { if (nd.hidden || nd.pin || nd.e.k === "marquee" || nd.e.f[0].o < 0.5) return; bot = Math.max(bot, botOf(nd)); });
-    var travel = mode === "d" ? Math.max(0, bot + 100 - (800 + FB)) : Math.max(0, bot + 24 - viewH() / scale);   // desktop: text never rests under the footer fade
+    var travel = mode === "d" ? Math.max(0, bot - SYS.d.heroBot) : Math.max(0, bot + 24 - viewH() / scale);   // desktop: text never rests under the footer fade
     $("#spacer").style.height = (window.innerHeight + travel * scale) + "px";
     syncStage();
   }
@@ -810,7 +887,19 @@
   }
   /* clean URLs (jcvd.com.br/products) on the real site; #products inside the claude.ai preview, where paths can't be served */
   var PATHS = document.documentElement.getAttribute("data-routing") === "path";
-  function here_() { return PATHS ? location.pathname.replace(/^\/+|\/+$/g, "") || "home" : location.hash.replace(/^#/, ""); }
+  /* short public addresses: /outono26, /eie, /020-tattooed-carta, /necklace-001 (the old /c-…, /p-…, /product-… ones still work and are rewritten) */
+  var PUB = {}, INT = {};
+  (function () {
+    var sl = function (t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
+    var add = function (k, v) { if (INT[v]) v = v + "-" + sl(k); PUB[k] = v; INT[v] = k; };
+    C.collections.forEach(function (c) { add((c.partner ? "p-" : "c-") + c.handle, c.partner ? sl(c.handle) : sl(c.label).replace(/-/g, "")); });
+    Object.keys(C.products).forEach(function (k) { add("product-" + k, sl(pTitle(C.products[k]))); });
+  })();
+  function here_() {
+    if (!PATHS) return location.hash.replace(/^#/, "");
+    var raw = location.pathname.replace(/^\/+|\/+$/g, ""); return INT[raw.toLowerCase()] || raw || "home";
+  }
+  if (PATHS) { var raw0 = location.pathname.replace(/^\/+|\/+$/g, ""), int0 = here_(); if (PUB[int0] && raw0 !== PUB[int0]) history.replaceState(null, "", "/" + PUB[int0] + location.search); }
   if (PATHS && location.pathname.length > 1 && /\/$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/\/+$/, "") + location.search);
   if (PATHS && location.hash.length > 1) history.replaceState(null, "", "/" + (location.hash.slice(1) === "home" ? "" : location.hash.slice(1)));   // old #links keep working
   function markCurrent(root) {
@@ -821,7 +910,9 @@
   function nav(to) {
     if (to.indexOf("http") === 0 || to.indexOf("mailto") === 0) { window.open(to, "_blank", "noopener"); return; }
     if (to.indexOf("state:") === 0) { animateState(to.slice(6)); return; }
-    if (PATHS) { var u = "/" + (to === "home" ? "" : to); if (u !== location.pathname) { history.pushState(null, "", u); go_(true); } return; }
+    if (to === "policies" && here_() !== "policies") { RET = { to: here_(), y: window.scrollY, cart: !!nav.fromCart }; }
+    nav.fromCart = false;
+    if (PATHS) { var u = "/" + (to === "home" ? "" : PUB[to] || to); if (u !== location.pathname) { history.pushState(null, "", u); go_(true); } return; }
     location.hash = to;
   }
   var COLL_LINKS = { "INVERNO 26": "c-inverno-2026", "OCA": "c-oca", "OUTONO 26": "c-outono-2026", "PRIMAVERA 26": "c-primavera-2026", "003 - INVERNO ‘26": "c-inverno-2026", "002 - OUTONO ‘26": "c-outono-2026", "001 - PRIMAVERA ‘26": "c-primavera-2026", "Arewà Basit": "p-arewa", "002 - OUTONO 2026": "c-outono-2026", "001 - PRIMAVERA 2026": "c-primavera-2026", "001 PRIMAVERA 2026": "c-primavera-2026", "PARTNER PRODUCTS": "partners", "JCVD x AREWÀ": "p-arewa", "eie.": "p-eie", "JCVD PRODUCTS": "products", "POLICIES": "policies", "PRODUCTS": "products", "INSTAGRAM - EMAIL": "", "EXPLORE PROJECTS": "projects" };
@@ -866,7 +957,7 @@
       byText(/Request access/).forEach(function (nd) { nd.n.innerHTML = nd.n.innerHTML.replace(/(<b>)?Request access(<\/b>)?/, '<a class="go req"><u>Request access</u></a>'); $(".req", nd.n).addEventListener("click", catalogForm); });
       byText(/Bora conversar/i).forEach(function (nd) { nd.n.innerHTML = nd.n.innerHTML.replace(/(<b>)?Bora conversar\.?(<\/b>)?/i, '<a class="go" data-to="contact"><u>Bora conversar.</u></a>'); $("[data-to]", nd.n).addEventListener("click", function () { nav("contact"); }); });
       reachCard();
-      if (mode === "m") catalogBigM();
+      if (mode === "m") catalogBigM(); else catalogSmallD();
       carousel(byOid(54)[0]);
       var covers = mode === "d" ? [44, 204, 36] : [44, 256];
       if (mode === "d") covers.forEach(function (oid, i) { byOid(oid).forEach(function (nd) { if (C.cases[i]) { nd.n.firstChild.src = IMG + C.cases[i].cover; nd.n.firstChild.style.objectFit = "cover"; } }); });
@@ -876,7 +967,7 @@
     }
     if (name === "case" || name === "case2") { if (mode === "m") { lastCase = o.i || 0; caseDetailM(o.i || 0); } else bindCase(o.i || 0); }
     if (name === "products") {
-      byText(/explore collections/i).forEach(function (nd) { if (!nd.n.classList.contains("go")) go(nd, function () { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }); });
+      byText(/explore (past )?collections/i).forEach(function (nd) { if (!nd.n.classList.contains("go")) go(nd, function () { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); }); });
 
     }
     if (name === "collection" || name === "partner") {
@@ -965,6 +1056,28 @@
       if (nd.e.k === "text") { nd.n.classList.add("cardt"); nd.wfix = w; nd.n.style.width = w + "px"; nd.n.style.fontSize = parseFloat(nd.n.style.fontSize) * K + "px"; nd.n.style.lineHeight = parseFloat(nd.n.style.lineHeight) * K + "px"; }
     });
   }
+  /* desktop: the catalog card shrinks (held at its right edge) so it clears the wider text column; every scroll frame keeps its own position */
+  function catalogSmallD() {
+    var grp = byText(/^(Innovative biomaterials|fashion and interiors|Request access|Produz algo legal)/)
+      .concat(els(function (e) { return e.k === "box" && e.f[0].g.w >= 300; }), byOid(54), byOid(122))
+      .filter(function (nd, i, a) { return nd && !nd.hidden && a.indexOf(nd) === i; });
+    if (!grp.length) return;
+    var L0 = 1e9, R = -1e9;
+    grp.forEach(function (nd) { var r = rectOf(nd.e, nd.e.f[0].g); L0 = Math.min(L0, r[0]); R = Math.max(R, r[2]); });
+    var minX = SYS.d.bodyX + SYS.d.bodyW + SYS.d.m, K = Math.min(1, (R - minX) / (R - L0));
+    if (K >= 0.999) return;
+    var nf = Math.max.apply(null, grp.map(function (nd) { return nd.e.f.length; }));
+    var T = []; for (var k = 0; k < nf; k++) T.push(Math.min.apply(null, grp.map(function (nd) { return rectOf(nd.e, nd.e.f[Math.min(k, nd.e.f.length - 1)].g)[1]; })));
+    grp.forEach(function (nd) {
+      nd.e = Object.assign({}, nd.e, { noanchor: 1, f: nd.e.f.map(function (f, k) { var g = Object.assign({}, f.g), t = T[k];
+        if (nd.e.k === "img") { var r = rectOf(nd.e, g), x0 = R - (R - r[0]) * K, y0 = t + (r[1] - t) * K, w = (r[2] - r[0]) * K, h = (r[3] - r[1]) * K, iw = g.w * K, ih = g.h * K, cx = R - (R - g.cx) * K, cy = t + (g.cy - t) * K;
+          g = { c0: x0, c1: y0, c2: x0 + w, c3: y0 + h, cx: cx, cy: cy, w: iw, h: ih, r: g.r || 0 }; }
+        else { g.x = R - (R - g.x) * K; g.y = t + (g.y - t) * K; g.w = g.w * K; if (g.h !== undefined) g.h = g.h * K; }
+        return { o: f.o, g: g }; }) });
+      nd.anchor = null;
+      if (nd.e.k === "text") { var fs = parseFloat(nd.n.style.fontSize) || 13, lh = parseFloat(nd.n.style.lineHeight) || fs * 1.5; nd.n.style.fontSize = fs * K + "px"; nd.n.style.lineHeight = lh * K + "px"; if (nd.wfix) nd.wfix *= K; nd.n.style.width = nd.e.f[0].g.w + "px"; }
+    });
+  }
   /* catalog request form */
   function catalogForm() {
     var box = els(function (e) { return e.k === "box" && /249,248,246|255,255,255/.test(e.col); }).sort(function (a, b) { return b.e.f[0].g.w * b.e.f[0].g.h - a.e.f[0].g.w * a.e.f[0].g.h; })[0]; if (!box) return;
@@ -1003,6 +1116,10 @@
     var list = C.catalogImages, i = 0, im = nd.n.firstChild;
     im.src = IMG + list[0]; im.style.objectFit = "cover";
     list.slice(1).forEach(function (src) { var q = new Image(); q.src = IMG + src; if (q.decode) q.decode().catch(function () {}); });   // ready before the first slide
+    /* each photo is trimmed to the card's window while it moves, so the outgoing one's hidden overhang never covers the incoming one */
+    var trim = function (el, W) { var m = /translate\(([-\d.]+)px/.exec(el.style.transform || ""), ox = m ? +m[1] : 0, iw = parseFloat(el.style.width) || el.offsetWidth;
+      el.style.clipPath = "inset(0 " + Math.max(0, iw - W + ox) + "px 0 " + Math.max(0, -ox) + "px)"; };
+    var untrim = function (el) { el.style.clipPath = ""; };
     /* the next photo slides in from the side while the current one slides out (no fade) */
     var busy = false, swap = function (n) {
       if (busy) return; var dir = n > i || (i === list.length - 1 && n === list.length) ? 1 : -1; i = (n + list.length) % list.length;
@@ -1013,8 +1130,9 @@
         nd.n.insertBefore(nx, nd.n.firstChild);
         requestAnimationFrame(function () { requestAnimationFrame(function () {
           var tr = "translate .6s cubic-bezier(.4,0,.2,1)";
+          trim(nx, W); trim(cur, W);
           nx.style.transition = tr; cur.style.transition = tr; nx.style.translate = "0px 0"; cur.style.translate = (-dir * W) + "px 0";
-          var done = false, fin = function () { if (done) return; done = true; cur.remove(); nx.style.transition = ""; busy = false; };
+          var done = false, fin = function () { if (done) return; done = true; cur.remove(); nx.style.transition = ""; untrim(nx); busy = false; };
           nx.addEventListener("transitionend", fin, { once: true }); setTimeout(fin, 700);
         }); });
       };
@@ -1027,9 +1145,49 @@
     carTimer = null; io.observe(nd.n);
     nd.n.classList.add("carouselimg");
     go(nd, function () { lightbox(list.map(function (s) { return IMG + s; }), i); });
-    var x0 = null;
-    nd.n.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-    nd.n.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { swap(i + (dx < 0 ? 1 : -1)); e.preventDefault(); } x0 = null; });
+    /* swipe: the photo follows the finger 1:1 with the next one attached at its edge, then glides the rest of the way */
+    var tx = null, ty = 0, t0 = 0, dragging = false, cur = null, sides = null, W0 = 0, lastX = 0, lastT = 0, vx = 0;
+    var restart = function () { clearInterval(carTimer); carTimer = setInterval(function () { if (!document.body.contains(nd.n)) { clearInterval(carTimer); carTimer = null; return; } swap(i + 1); }, 3000); };
+    var mk = function (k) { var c = cur.cloneNode(false); c.src = IMG + list[(k + list.length) % list.length]; c.style.transition = "none"; c.style.willChange = "translate"; nd.n.insertBefore(c, cur.nextSibling); return c; };
+    var place = function (dx) { cur.style.translate = dx + "px 0"; sides[0].style.translate = (dx - W0) + "px 0"; sides[1].style.translate = (dx + W0) + "px 0"; };
+    nd.n.addEventListener("touchstart", function (e) {
+      if (busy || e.touches.length > 1) { tx = null; return; }
+      tx = lastX = e.touches[0].clientX; ty = e.touches[0].clientY; t0 = lastT = performance.now(); vx = 0; dragging = false;
+    }, { passive: true });
+    nd.n.addEventListener("touchmove", function (e) {
+      if (tx === null) return;
+      var x = e.touches[0].clientX, dx = x - tx, dy = e.touches[0].clientY - ty;
+      if (!dragging) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx)) { tx = null; return; }   // vertical: let the page scroll
+        dragging = true; clearInterval(carTimer); carTimer = null;
+        cur = nd.n.querySelector("img.im"); W0 = parseFloat(nd.n.style.width) || cur.offsetWidth;
+        cur.style.transition = "none"; cur.style.willChange = "translate"; sides = [mk(i - 1), mk(i + 1)]; [cur, sides[0], sides[1]].forEach(function (el) { trim(el, W0); });
+      }
+      e.preventDefault();
+      var now = performance.now(); if (now > lastT) vx = 0.7 * vx + 0.3 * (x - lastX) / (now - lastT); lastX = x; lastT = now;
+      place(Math.max(-W0, Math.min(W0, dx)));
+    }, { passive: false });
+    var endDrag = function (e) {
+      if (tx === null) return; var was = dragging; dragging = false;
+      if (!was) { tx = null; return; }
+      e.preventDefault(); e.stopPropagation();
+      var dx = Math.max(-W0, Math.min(W0, (e.changedTouches ? e.changedTouches[0].clientX : lastX) - tx)); tx = null;
+      var dir = dx < -W0 * 0.18 || vx < -0.35 ? 1 : dx > W0 * 0.18 || vx > 0.35 ? -1 : 0;   // a flick or a fifth of the way commits
+      var target = -dir * W0, rem = Math.abs(target - dx), ms = Math.max(160, Math.min(420, rem / Math.max(0.9, Math.abs(vx)) ));
+      var tr = "translate " + ms + "ms cubic-bezier(.2,.8,.25,1)";
+      busy = true; [cur, sides[0], sides[1]].forEach(function (el) { el.style.transition = tr; });
+      requestAnimationFrame(function () { place(target); });
+      setTimeout(function () {
+        var keep = dir === 1 ? sides[1] : dir === -1 ? sides[0] : cur;
+        [cur, sides[0], sides[1]].forEach(function (el) { if (el !== keep) el.remove(); });
+        keep.style.transition = ""; keep.style.translate = ""; keep.style.willChange = ""; untrim(keep);
+        if (dir && nd.n.firstChild !== keep) nd.n.insertBefore(keep, nd.n.firstChild);
+        i = (i + dir + list.length) % list.length; busy = false; restart();
+      }, ms + 30);
+    };
+    nd.n.addEventListener("touchend", endDrag); nd.n.addEventListener("touchcancel", endDrag);
+    nd.n.addEventListener("click", function (e) { if (busy) { e.stopPropagation(); e.preventDefault(); } }, true);   // a swipe never opens the lightbox
     var arrow = document.createElement("span"); arrow.className = "carr"; arrow.textContent = "→";
     nd.n.appendChild(arrow); nd.n.classList.add("carouselwrap");
     arrow.style.right = "14px"; arrow.style.top = "calc(50% - 17px)";
@@ -1482,7 +1640,7 @@
     var sp = $("#cart footer > span"); if (!sp) return;
     sp.innerHTML = 'U.S. shipping: free on orders of $150+, otherwise $10. Express $30.<br>All sales are final. Outside the U.S.? <a href="' + C.links.whatsapp + '" target="_blank" rel="noopener"><u>Message me for a quote</u></a>.<br>Sales tax is calculated at checkout. <button type="button" class="pol"><u>Policies</u></button>';
   })();
-  $("#cart .pol").onclick = function () { document.body.classList.remove("cart-open"); nav("policies"); };
+  $("#cart .pol").onclick = function () { nav.fromCart = true; document.body.classList.remove("cart-open"); nav("policies"); };
 
   /* ---------------- router ---------------- */
   var SHOP_LIVE = true;        // collections and product pages are open (checkout itself waits for Shopify)
@@ -1503,7 +1661,9 @@
     return { scene: "e404" };
   }
   function go_(animate) {
-    var h = here_(), r = parse(h);
+    var h = here_(), r = parse(h), prev = current;
+    var back = prev === "policies" && RET && h === RET.to ? RET : null; if (prev === "policies" && r.scene !== "policies") RET = null;
+    var restore = function () { if (!back) return; window.scrollTo(0, back.y); render(); if (back.cart) document.body.classList.add("cart-open"); };
     if (r.scene === "projects" && /^case/.test(current || "")) { r.toCases = true; r.caseIdx = lastCase; }   // closing a case study lands back on the case studies
     var wasHome = current === "home", isHome = r.scene === "home";
     document.body.className = [isHome ? "home" : "", r.shop ? "shop" : "", r.partnerOn ? "partner" : "", r.pdp ? "pdp" : "", mode === "m" ? "is-m" : ""].join(" ");
@@ -1515,8 +1675,8 @@
     clearInterval(carTimer);
     if (animate) {
       stage.classList.add("out");
-      clearTimeout(go_.t); go_.t = setTimeout(function () { mount(r.scene, r); stage.classList.remove("out"); }, flying ? 520 : 260);   // a newer click always wins
-    } else { clearTimeout(go_.t); mount(r.scene, r); }
+      clearTimeout(go_.t); go_.t = setTimeout(function () { mount(r.scene, r); restore(); stage.classList.remove("out"); }, flying ? 520 : 260);   // a newer click always wins
+    } else { clearTimeout(go_.t); mount(r.scene, r); restore(); }
     current = r.scene;
     var TT = { home: "", about: "About", projects: "Projects", products: "Products", contact: "Contact", policies: "Policies", partners: "Partner products" };
     var colT = r.collection && C.collections.filter(function (c) { return c.handle === r.collection; })[0];
