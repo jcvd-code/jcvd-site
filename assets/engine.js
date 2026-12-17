@@ -10,7 +10,7 @@
   var CH = {
     d: {
       hdrLogo: { x: 72, y: 48, w: 112 }, tileGap: 34,
-      menu: { x: 72, base: [154, 175, 196, 217], size: 13 },
+      menu: { x: 72, base: [129, 150, 171, 192], size: 14 },   // as in the Figma desktop frames (menu top 116)
       homeMenu: { x: 66, base: [110, 137, 164, 191], size: 20 },
       crumb: { x: 151, base: 196 },
       cart: { x: 1328, y: 51, w: 26, h: 32 },
@@ -204,7 +204,7 @@
     "Artistic collaboration": "Artistic collaboration is a core part of the JCVD universe. My partner products span pieces that I designed for select clients, as well as work from Brazilian designers who trust me to share their art with the world."
   };
   var SYS = {
-    d: { menuTop: 140.7, menuBot: 220.6, heroW: 453, heroH: 566, heroBot: 790, right: 1362, capW: 150, capGap: 24, m: 60, l: 120, bodyX: 72, bodyW: 376 },   // desktop: wide text column, its last line level with the photo's bottom edge
+    d: { menuTop: 115.7, menuBot: 195.6, heroW: 505.7, heroH: 674.3, heroBot: 790, right: 1362, capW: 150, capGap: 24, m: 60, l: 120, bodyX: 72, bodyW: 376 },   // desktop: wide text column, its last line level with the photo's bottom edge
     m: { logoBot: 58, x: 20, heroW: 362, m: 24, l: 56, capW: 220, bodyW: 362 }
   };
   function landing(name) {
@@ -435,13 +435,13 @@
   var COLEND = 0;
   function collectionD(col) {
     var D = SYS.d, tx = D.bodyX, tw = D.bodyW, bot = D.heroBot;
-    var top = D.menuTop + (col.partner ? 22 : 0), HH = bot - top, W = HH * 4 / 5, hx = D.right - W, y;   // photo runs from the top of the menu to the bottom line (4:5)
+    var top = D.menuTop + (col.partner ? 22 : 0), HH = bot - top, W = HH * 3 / 4, hx = D.right - W, y;   // photo runs from the top of the menu to the bottom line (4:5)
     if (col.heroes.length) heroCarousel(col.heroes, hx, top, W, HH);
     // text, measured, then placed so its last line sits on the bottom line
     var d = mText(col.desc + (col.released ? "<br><br>" + col.released : ""), tx, 0, tw, { s: 15, lh: 23, align: "justify" });
     var dh = d.n.offsetHeight, ty = bot - dh;
     setGeo(d, tx, ty, tw); d.wfix = tw; d.n.classList.add("j"); d.pin = true;
-    var t = mText(col.label, tx, ty - 19.5 - 24, tw, { s: 13, lh: 19.5 }); t.pin = true;
+    var t = mText(col.label, tx, ty - 21 - 24, tw, { s: 13, lh: 21 }); t.n.style.fontSize = "14px"; t.pin = true;
     // products: the phone arrangement, larger, starting one step under the photo's arrows
     var k = 1.5, x0 = D.right - 402 * k, base = (col.heroes.length ? bot + 60 + D.l : bot - D.heroH), end = base;
     if (!col.heroes.length) {   // no photo (Outono): the products sit centred in the space beside the text, all on the first screen
@@ -527,6 +527,7 @@
     /* three dots at most: first photo, the ones in between, last photo */
     var i = 0, dotOf = function (n) { return imgs.length <= 3 ? n : n === 0 ? 0 : n === imgs.length - 1 ? 2 : 1; };
     var dots = mText("", x + W / 2 - 100, y + H + 8, 200, { s: 13, lh: 16, align: "center" }); dots.pin = !!pin;
+    if (mode === "d") { im.e.ralign = 1; dots.e.ralign = 1; }   // desktop: photo and its arrows move with the right margin on wide screens
     var setI = function (n) { i = (n + imgs.length) % imgs.length; showSlide(imgs[i]); $$("span", dots.n).forEach(function (d, k) { d.style.opacity = k === dotOf(i) ? 1 : .3; }); };
     if (mode === "d") { dots.e.f = dots.e.f.map(function (f) { return { o: f.o, g: Object.assign({}, f.g, { y: f.g.y + 16 }) }; }); }   // arrows: a little lower than the dots were
     /* trackpad: a sideways two-finger swipe over the photo moves through the photos (one step per gesture) */
@@ -578,7 +579,8 @@
       else if (!p.soldOut) { var btn = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', RX - 150, by - 34, 150, { s: 15, lh: 34 }); btn.n.classList.add("atc", "atc2", "atcd"); btn.pin = true; go(btn, function () { cartAdd(id, opt); }); by -= 34 + 16; }
       var pr = mText(p.soldOut ? "<i>out of stock</i>" : p.price ? "$" + p.price : "", RX - BW, 0, BW, { s: p.soldOut ? 18 : 24, lh: p.soldOut ? 27 : 30 }); pr.n.style.textAlign = "right";
       setGeo(pr, RX - BW, by - pr.n.offsetHeight, BW); pr.pin = true; by -= pr.n.offsetHeight + 14;
-      if (optHtml) { var op = mText(optHtml, RX - BW, 0, BW, { s: 12, lh: 22 }); op.n.style.textTransform = "uppercase"; op.n.style.whiteSpace = "normal"; op.n.style.textAlign = "right"; setGeo(op, RX - BW, by - op.n.offsetHeight, BW); op.pin = true; wireOpts(op); }
+      [iq, btn, pr].forEach(function (q) { if (q) q.e.ralign = 1; });
+      if (optHtml) { var op = mText(optHtml, RX - BW, 0, BW, { s: 12, lh: 22 }); op.e.ralign = 1; op.n.style.textTransform = "uppercase"; op.n.style.whiteSpace = "normal"; op.n.style.textAlign = "right"; setGeo(op, RX - BW, by - op.n.offsetHeight, BW); op.pin = true; wireOpts(op); }
       // left column, measured, then placed so the description's last line sits on the photo's bottom line
       var tt = mText(pTitle(p), L0, 0, CW, { s: 18, lh: 27 }), cl = col ? mText('<a class="go" data-to="c-' + col.handle + '">' + col.label.replace(/ 26$/, " 2026") + "</a>", L0, 0, CW, { s: 13, lh: 16 }) : null;
       var d = p.desc ? mText(p.desc, L0, 0, CW, { s: 15, lh: 23, align: "justify" }) : null, dh = d ? d.n.offsetHeight + 36 : 0;
