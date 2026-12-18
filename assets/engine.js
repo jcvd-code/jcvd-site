@@ -190,7 +190,7 @@
               body starts 120 under the menu, 260 wide; next section 120 under the body.
      Everything is stacked from measured heights, so nothing can overlap. */
   var LAND = {
-    about:    { img: "hero-about.jpg",    src: /^180\.jpg$/,       cap: /^JCVD is me/,        capHtml: "JCVD is me: João Campos do Vale Dourado." },
+    about:    { img: "hero-about-3.jpg",    src: /^180\.jpg$/,       cap: /^JCVD is me/,        capHtml: "JCVD is me: João Campos do Vale Dourado." },
     projects: { img: "hero-projects-2.jpg", src: /^72\.jpg$/,      cap: /^My work is truly/,  capHtml: "Material sourcing for the<br>CFDA/Vogue Fashion Fund.", to: "case-0" },
     products: { img: "hero-products-2.jpg", src: /^190\.jpg$/,     cap: /^the CARTA bag/,     capHtml: "the tattooed CARTA handbag<br>inverno 26", to: "product-020" },
     partners: { img: "hero-partners.jpg", src: /eie-still\.jpg$/, cap: /^eie\. artisanal/,   capHtml: "eie. artisanal jewelry", to: "p-eie" }
