@@ -77,7 +77,7 @@ async function setup(){
   float edge=length(n.xy);
   float shade=mix(.17,.245,step(0.,lambert))*lambert+.09*sheen*edge+.006*height/3.-shadow*shadowGain*(1.-onFace);
   float white=step(0.,shade);
-  float alpha=clamp(abs(shade)*mix(1.14,11.4,white),0.,.98);
+  float alpha=clamp(abs(shade)*mix(1.14,14.82,white),0.,.98);
   alpha=min(.98,alpha*(1.+compact*.75));
   alpha*=mix(.70,1.-.48*compact,white);
   gl_FragColor=vec4(vec3(white)*alpha,alpha);
@@ -125,7 +125,7 @@ async function software(){
    for(const [i,a,b,n,sh] of points){
     const l=(u*a+v*b+z)*n-z, shade=l*(l>0?.245:.17)-sh*shadowGain;
     im.data[i]=im.data[i+1]=im.data[i+2]=shade>0?255:0;
-    im.data[i+3]=Math.min(255,Math.abs(shade)*(shade>0?2700:310))*(shade>0?1-.48*compact:.70);
+    im.data[i+3]=Math.min(255,Math.abs(shade)*(shade>0?3510:310))*(shade>0?1-.48*compact:.70);
    }
    s.putImageData(im,0,0)
   }
