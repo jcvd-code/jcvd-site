@@ -1,0 +1,230 @@
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200;
+  src: url(fonts/ibm-plex-sans-latin-ext-200-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200;
+  src: url(fonts/ibm-plex-sans-latin-200-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(fonts/ibm-plex-sans-latin-ext-300-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(fonts/ibm-plex-sans-latin-300-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300;
+  src: url(fonts/ibm-plex-sans-latin-ext-300-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300;
+  src: url(fonts/ibm-plex-sans-latin-300-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/pinyon-script-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+
+@font-face {
+  font-family: 'Pinyon Script';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/pinyon-script-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+.mn:focus:not(:focus-visible){outline:none}
+.footmark canvas{width:100%;height:auto}
+#tiles .impress canvas{opacity:0;transition:opacity .36s}
+#tiles.rendered .impress canvas{opacity:1}
+.atc.atc2,#cart .checkout{border:0;border-radius:4px 4px 20px 4px;background:var(--btn-face);text-align:center;box-shadow:inset 1px 1px 1px #ffffffde,inset -1px -1px 1px #87837666,-3px -3px 7px #ffffffb0,3px 4px 7px #45403030;transition:box-shadow .25s,color .25s}
+.atc2 svg{display:none}
+.atc2 span{padding:0;letter-spacing:-.01em}
+.atc.atc2:hover,#cart .checkout:hover{box-shadow:inset 1px 1px 1px white,inset -1px -1px 1px #87837666,-4px -4px 9px #fff9,4px 6px 10px #45403038}
+.atc.atc2:active,#cart .checkout:active{box-shadow:inset 2px 2px 5px #45403040,inset -2px -2px 4px #fff}
+@media(prefers-reduced-motion:reduce){#tiles .impress canvas,#menu .mn{transition:none!important}}
+#cart{background:var(--stone);overflow-y:auto}
+#cart .item{grid-template-columns:70px minmax(0,1fr) auto;overflow-wrap:anywhere}
+@media(max-height:540px){#cart .items{flex:none;overflow:visible;margin-bottom:16px}}
+.dropmenu{background:var(--stone)}
+/* The paper lip travels with the cart, without a second layer of grain. */
+@media (min-width:421px) {
+  #cart {
+    box-shadow: inset 1px 0 0 rgba(255,254,249,.72),
+                inset 3px 0 3px -2px rgba(255,253,244,.44),
+                -1px 0 1px rgba(65,56,42,.14),
+                -3px 1px 5px -1px rgba(65,56,42,.13),
+                -10px 2px 22px -5px rgba(50,43,32,.09);
+  }
+}
+#cart:after{inset:0}
+:root{--cut-corner:4px 4px 22px 4px;--rim:inset 0 1px 1px #fffc,inset -1px 0 1px #fff8,inset 1px -1px 1px #5b514034,-2px 3px 6px #41382921,-5px 8px 18px #4138290d}
+#menupanel,.dropmenu{
+  background:rgba(229,227,226,.58);
+  -webkit-backdrop-filter:blur(20px) saturate(.75) brightness(1.06);
+  backdrop-filter:blur(20px) saturate(.75) brightness(1.06);
+  border-radius:var(--cut-corner);
+  box-shadow:var(--rim);
+}
+#chrome>#menupanel{pointer-events:none;transition:opacity .38s ease,visibility 0s .38s;visibility:hidden}
+body.menu-open #chrome>#menupanel{visibility:visible;transition-delay:0s}
+body.menu-open #menu .mn{text-shadow:0 1px 1px #ffffff54}
+.atc.atc2,#cart .checkout{border-radius:var(--cut-corner);box-shadow:var(--rim)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #menupanel,.dropmenu{background:rgba(218,215,208,.9)}
+}
+body.home.is-m .el.t.homecopy{text-align:center}
+/* tree shadow: Home only */
+#canopy{transition:opacity 1.8s cubic-bezier(.38,0,.24,1)}
+body:not(.home) #canopy{opacity:0!important;transition:opacity .5s ease}
+/* intro order: shadow, then logo, then text */
+body.home.intro:not(.lgo) .impress{animation-play-state:paused}
+#canopy.lit img{animation:none;will-change:transform}
+/* phone: shadow sits higher and further right, just grazing the logo */
+body.is-m #canopy img{top:-9.2%;right:-17%}
+/* callout buttons (paper boxes that link somewhere): same treatment as ADD TO CART */
+.el.paper.go{background:var(--btn-face)!important;border-radius:var(--cut-corner);box-shadow:var(--rim);transition:box-shadow .25s}
+.el.paper.go:hover{box-shadow:inset 0 1px 1px #fff,inset -1px 0 1px #fff8,inset 1px -1px 1px #5b514034,-3px 4px 8px #41382926,-6px 10px 20px #41382912}
+.el.paper.go:active{box-shadow:inset 2px 2px 5px #45403040,inset -2px -2px 4px #fff}
+/* desktop: all text one point up (sizes set in CSS) */
+body:not(.is-m) #footer{font-size:14px}
+body:not(.is-m) #crumb{font-size:15px}
+body:not(.is-m) #cartbtn .n,body:not(.is-m) #partnertag i{font-size:13px}
+body:not(.is-m) .acc .accb p{font-size:17px;line-height:26px}
+body:not(.is-m) .poltext p.ph{font-size:15px;line-height:22.5px}
+body:not(.is-m) .catform{font-size:15px}
+body:not(.is-m) .catform .send,body:not(.is-m) .catform .err,body:not(.is-m) #cart .note{font-size:13px}
+body:not(.is-m) .catdone{font-size:16px}
+body:not(.is-m) #cart footer{font-size:14px}
+body:not(.is-m) #cart .tot{font-size:17px}
+/* Products landing */
+.plcopy .lead{font-weight:400}
+.plcopy a.pl{font-weight:400;text-decoration:none;cursor:pointer}
+.plcopy a.pl:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.5px}
+.clist .cl.in{display:inline-block;padding-left:11px}
+.clist a{text-decoration:none}
+.clist a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.5px}
+.pimg .im{transition:opacity .35s ease}
+.pimg.show .im{opacity:0}
+.el.pimg{overflow:visible!important;contain:none!important;clip-path:none!important}
+.pimg .ptxt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;color:#111;text-align:center;white-space:nowrap;font-size:17px;line-height:26px}
+body.is-m .pimg .ptxt{font-size:14px;line-height:20px}
+.pimg .ptxt .pt{display:block;opacity:0;transition:opacity .35s ease}
+.pimg.show .ptxt .pt{opacity:1}
+.pimg .ptxt .pn{font-weight:400}
+/* buttons take the page colour: a touch lighter at the top left, a touch deeper at the bottom right */
+:root{--btn-face:linear-gradient(155deg,color-mix(in srgb,var(--stone) 70%,#fff),color-mix(in srgb,var(--stone) 93%,#5b5140))}
+.atc.atc2.atcm{border-radius:3px 3px 14px 3px}
+/* cards: shape from cards.js (--cc); the face is drawn by ::before so the curve can be exact; the shadow follows the shape */
+.cc{background:none!important;box-shadow:none!important;border-radius:0!important;isolation:isolate}
+.el.paper.go.cc{background:none!important;box-shadow:none!important}
+#cart .checkout.cc{position:relative}
+.cc:not(#menupanel):not(.dropmenu){filter:drop-shadow(-2px 3px 3px #41382924) drop-shadow(-4px 7px 9px #41382912);transition:filter .25s}
+.cc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:var(--cc);background:var(--btn-face);
+ box-shadow:inset 0 1px 1px #fffc,inset -1px 0 1px #fff8,inset 1px -1px 1px #5b514034;transition:box-shadow .2s}
+.cc:not(#menupanel):not(.dropmenu):hover{filter:drop-shadow(-3px 4px 4px #4138292b) drop-shadow(-6px 10px 12px #41382917)}
+.cc:active::before{box-shadow:inset 2px 2px 5px #45403040,inset -2px -2px 4px #fff}
+#menupanel.cc::before,.dropmenu.cc::before{background:rgba(229,227,226,.58);-webkit-backdrop-filter:blur(20px) saturate(.75) brightness(1.06);backdrop-filter:blur(20px) saturate(.75) brightness(1.06)}
+#menupanel.cc,.dropmenu.cc{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* catalog composition */
+.lead{font-weight:400}
+a.pl{font-weight:400;text-decoration:none;cursor:pointer;color:inherit}
+a.pl:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:.5px}
+.el.catc{overflow:hidden}
+.catc .catin{position:absolute;left:0;top:0;transform-origin:0 0}
+.catc .catin svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.catc .ccard{fill:color-mix(in srgb,var(--stone) 55%,#fff);filter:drop-shadow(-2px 3px 4px #41382922)}
+.catc .ct{position:absolute;color:#222}
+.catform2.staggered label{position:absolute;display:block;width:150px}
+.catform2.staggered input{display:block;width:100%;margin-top:8px}
+.catform2.staggered .send{position:absolute;justify-self:auto;padding:0;font-size:inherit;letter-spacing:-.01em}
+.catform2.staggered .err{position:absolute;width:300px}
+.catx2{position:absolute;font-size:22px;line-height:1;color:#555;padding:2px 0}
+.catx2:hover{color:#111}
+.catform2:not(.staggered) .catx{top:-4px;right:-4px}
+.catdone2{display:grid;place-content:center;text-align:center}
+.catc .catform2.staggered{font-size:inherit;letter-spacing:0}
+.catc .catform2.staggered .send{font-size:inherit}
+/* torn-paper fibres: off-white, a shade lighter than the page */
+.tornfib path{fill:color-mix(in srgb,var(--stone) 80%,#fff)}
+
+.csn{font-weight:400}
+.catform.catform3{position:relative;inset:auto;left:auto;top:auto;width:100%;display:grid;gap:16px;font-size:15px;align-content:start}
+.catform.catform3 label{grid-template-columns:78px 1fr}
+.catform.catform3 .send{justify-self:start;font-size:15px;padding:8px 0 0}
+.catdone3{margin:0;font-size:15px}
+.el.catbox{background:var(--btn-face);border-radius:var(--cut-corner);box-shadow:var(--rim);padding:26px 28px 22px;box-sizing:border-box}
+.el.catbox.cc:hover{filter:drop-shadow(-2px 3px 3px #41382924) drop-shadow(-4px 7px 9px #41382912)}

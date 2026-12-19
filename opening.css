@@ -1,0 +1,39 @@
+body{isolation:isolate}
+:root{--grain:url(fibre-4k.webp);--grain-strength:.061;--stone:#f5f3ea}
+#ground,.veil,#cart{background:var(--stone);overflow:hidden;isolation:isolate}
+#ground{z-index:0;pointer-events:none}
+#ground:after,.veil:after,#cart:after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:-3px;background:var(--grain) center/cover no-repeat;opacity:var(--grain-strength);filter:blur(.32px)}
+#tiles .tile .impress{position:absolute;pointer-events:none;background-size:100% 100%;transform-origin:center}
+#tiles .impress canvas{display:block;width:100%;height:100%;pointer-events:none}
+body.home.intro #ground{transition:opacity 1.25s ease-in-out}
+body.home.intro .impress{animation:emerge 1.65s cubic-bezier(.23,.63,.25,1) .35s both}
+@keyframes emerge{0%{opacity:0;transform:translateY(29px)}18%{opacity:.07}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){body.home.intro .impress{animation:none}#tiles .tile{transition:none!important}}
+#canopy{mix-blend-mode:multiply;position:fixed;inset:0;overflow:hidden;z-index:80;pointer-events:none;user-select:none;opacity:0;transition:opacity 3.2s cubic-bezier(.38,0,.24,1)}
+#canopy.lit{opacity:1}
+#canopy img{position:absolute;right:-1%;top:-1.5%;width:102%;max-width:none;height:103%;transform-origin:99% 63%}
+@media(max-aspect-ratio: 4/3){
+ #canopy img{height:auto;width:clamp(102%,119vh,148%);mask-image:linear-gradient(black 82%,transparent 100%)}
+}
+@media(min-aspect-ratio: 19/10){
+ #canopy img{height:auto;top:auto;bottom:-2%}
+}
+#canopy.lit img{animation:branch-sway 37s ease-in-out infinite,branch-flex 13.7s ease-in-out infinite}
+@keyframes branch-sway{
+ 0%,100%{rotate:-.12deg} 14%{rotate:.43deg} 28%{rotate:-.25deg}
+ 39%{rotate:.09deg} 56%{rotate:-.48deg} 75%{rotate:.36deg} 89%{rotate:-.02deg}
+}
+@keyframes branch-flex{
+ 0%,100%{transform:skewX(-.12deg)} 37%{transform:skewX(.24deg)}
+ 64%{transform:skewX(-.18deg)} 82%{transform:skewX(.04deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ #canopy{transition:none;opacity:1}
+ #canopy.lit img{animation:none}
+}
+@media print{#canopy{display:none}}
+.el.t.homecopy{font-weight:300;text-align:left;white-space:nowrap}
+body:not(.is-m) .homecopy span{display:inline-block;width:100%;text-align:justify;text-align-last:justify}
+body.home #footer{font-weight:200}
+body.home.is-m #footer{font-size:11px}
+body.home #canopy{z-index:4}

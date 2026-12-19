@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},6000)</script>
 
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>JCVD · design natural</title>
 <meta name="description" content="JCVD is a design studio and showroom connecting Brazil with the world: material sourcing, production and accessories.">
-<meta name="theme-color" content="#dcdad6">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#f5f3ea">
+<link rel="icon" type="image/png" href="assets/img/favicon.png?v=12">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=12">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JCVD">
 <meta property="og:title" content="JCVD">
@@ -20,10 +20,15 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="assets/engine.css?v=20261218-1">
+
+
+
+<link rel="preload" href="JCVD-shadow.png" as="image">
+<script>window.SHADOW=new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src="JCVD-shadow.png";setTimeout(r,2000)});</script>
+<link rel="stylesheet" href="assets/engine.css?v=20261219-L1">
+<link rel="stylesheet" href="opening.css?v=20261219-L1"><link rel="modulepreload" href="build/three.module.min.js"><link rel="preload" href="letters.bin" as="fetch" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="studio.css?v=20261219-L1">
 </head>
 <body>
 
@@ -59,10 +64,12 @@
   </footer>
 </aside>
 
-<script src="assets/content.js?v=20261218-1"></script>
-<script src="assets/scenes.js?v=20261218-1"></script>
-<script src="assets/engine.js?v=20261218-1"></script>
+<script src="assets/content.js?v=20261219-L1"></script>
+<script src="assets/scenes.js?v=20261219-L1"></script>
+<script src="torn.js?v=20261219-L1"></script>
+<script src="assets/engine.js?v=20261219-L1"></script>
 
 
+<script src="cards.js?v=20261219-L1"></script><script src="opening.js?v=20261219-L1"></script><script type="module" src="relief.js?v=20261219-L1"></script>
 </body>
 </html>
