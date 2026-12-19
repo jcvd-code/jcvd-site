@@ -760,7 +760,7 @@
   var PRODEND = 0;
   var PRODUCTS_PICKS = [   // [x, y, w, h] of what you see of each product (the cut-outs are trimmed), Figma 625:4220 / 625:4244
     { id: "016", img: "cut-volta-016.webp", d: [618, 103, 275, 423], m: [-6, 170, 188, 289] },
-    { id: "020", img: "cut-020-sh4.webp", d: [1046, 181, 277, 186], m: [203, 250, 179, 120] },
+    { id: "022", img: "cut-022-sh4.webp", d: [1045, 181, 278, 188], m: [203, 250, 179, 122] },
     { id: "023", img: "cut-023-sh4.webp", d: [614, 635, 295, 189], m: [18, 503, 173, 111] },
     { id: "eie-e02", img: "cut-eie-e02-red-sh2.webp", d: [1120, 582, 139, 225], m: [254, 484, 85, 138] }
   ];
@@ -928,7 +928,7 @@
       var land = img.naturalWidth > img.naturalHeight * 0.95;
       if (WIDE) { var nar = !land && img.style.objectFit === "contain"; img.style.objectPosition = nar ? "100% 100%" : ""; api.narrow = nar ? img.naturalWidth / img.naturalHeight : 0; box(land && !/^cut-/.test(img.src.split("/").pop()) ? img.naturalWidth / img.naturalHeight : 0); if (land) img.style.objectFit = "cover"; return; }
       if (land) img.style.objectFit = "contain"; }; if (img.complete) f(); img.addEventListener("load", f); };   // landscape photos stay whole, centred in the box
-    var im = mImg(/\.mp4$/.test(imgs[0]) ? imgs[0].replace(/\.mp4$/, "-poster.jpg") : imgs[0], x, y, W, H); im.pin = !!pin; im.n.firstChild.style.objectFit = fit(imgs[0]); keepWide(im.n.firstChild);
+    var im = mImg(/\.mp4$/.test(imgs[0]) ? imgs[0].replace(/\.mp4$/, "-poster.jpg") : imgs[0], x, y, W, H); im.pin = !!pin; im.n.classList.add("hcar"); im.n.firstChild.style.objectFit = fit(imgs[0]); keepWide(im.n.firstChild);
     imgs.slice(1).forEach(function (s) { if (!/\.mp4$/.test(s)) { var i = new Image(); i.src = IMG + s; } });   // ready before the first swipe (videos load only when shown)
     /* a clip in the gallery: silent, looping, plays inline; fetched only when its slide comes up */
     var vid = null, showSlide = function (src) {
@@ -1818,7 +1818,7 @@
   /* case studies: a sideways swipe anywhere on the page moves to the next / previous case (as the ‹ › arrows do) */
   (function () {
     var sx = null, sy = 0, st = 0;
-    document.addEventListener("touchstart", function (e) { if (!CASE_LAST || e.touches.length > 1) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
+    document.addEventListener("touchstart", function (e) { if (!CASE_LAST || e.touches.length > 1 || (e.target.closest && e.target.closest(".hcar"))) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
     document.addEventListener("touchend", function (e) {
       if (sx === null || !CASE_LAST) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
       if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy) || Date.now() - st > 800) return;
@@ -1944,7 +1944,8 @@
     ims[0].n.firstChild.src = IMG + c0.cover; ims[0].n.firstChild.style.objectFit = "cover";
     if (cap) cap.n.textContent = c0.short;
     // reach-out button and footer follow the slot at the standard gaps
-    var capB = cap ? T + IH + 16 + cap.n.offsetHeight : T + IH, M2 = SYS.m;
+    var capH = 0; if (cap) { cap.n.style.width = IW + "px"; C.cases.forEach(function (c) { cap.n.textContent = c.short; capH = Math.max(capH, cap.n.offsetHeight); }); cap.n.textContent = c0.short; }   // measured at its final width, for the longest case text
+    var capB = cap ? T + IH + 16 + capH : T + IH, M2 = SYS.m;
     var boxes = els(function (e) { return e.k === "box"; }).filter(function (nd) { return topOf(nd) > T + 100; });
     boxes.forEach(function (nd) { if (!/249,248,246/.test(nd.e.col)) nd.hidden = true; else { setGeo(nd, 90, capB + 96, 222, 56); nd.dy = dyS; nd.n.classList.add("paper"); nd.n.style.background = ""; } });
     byText(/REACH OUT NOW|TO EXPLORE A CUSTOM/).forEach(function (nd) { var k = /REACH/.test(nd.e.txt) ? 0 : 1; setGeo(nd, 90, capB + 96 + 10 + k * 18, 222); nd.dy = dyS; nd.wfix = 222; nd.n.style.textAlign = "center"; });
@@ -2063,7 +2064,7 @@
     var cr = $("#crumb"); if (mode === "d") { cr.style.transform = "translate(" + c.crumb.x + "px," + (c.crumb.base - (13 * 1.3 / 2 + 0.375 * 13)) + "px)"; cr.style.lineHeight = 13 * 1.3 + "px"; }
     var cb = $("#cartbtn"); cb.style.transform = "translate(" + (mode === "d" ? 1362 + spread(1104.5) - c.cart.w : c.cart.x + EX) + "px," + (c.cart.y + ST()) + "px)"; cb.style.width = c.cart.w + "px"; cb.style.height = c.cart.h + "px";
     var ft = $("#footer");
-    if (mode === "m" && home) {ft.style.display="flex";ft.style.transform="translate("+(382-ft.offsetWidth)+"px,"+(788+HOMEDY)+"px)";}
+    if (home) ft.style.display = "none";   // home: no footer line
     else if (mode === "d") { ft.style.display = "flex"; ft.style.transform = "translate(" + (1362 + RDX() - (ft.offsetWidth || 80)) + "px," + ((home?858:c.footer.base) + FB - 12) + "px)"; }   // same spot on every page
     else ft.style.display = "none";
     var HRX = 1362 + spread(1104.5);     // right edge of the landing-page hero photo
