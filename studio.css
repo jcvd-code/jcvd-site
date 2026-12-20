@@ -228,12 +228,7 @@ a.pl:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-t
 .catdone3{margin:0;font-size:15px}
 .el.catbox{background:var(--btn-face);border-radius:var(--cut-corner);box-shadow:var(--rim);padding:26px 28px 22px;box-sizing:border-box}
 .el.catbox.cc:hover{filter:drop-shadow(-2px 3px 3px #41382924) drop-shadow(-4px 7px 9px #41382912)}
-/* full-bleed ground: the textured wall runs on under the iOS status bar and bottom toolbar (and into overscroll) */
-html{background:linear-gradient(#f5f3eaf0,#f5f3eaf0),url(fibre-4k.webp) center/cover;background-color:#f5f3ea}
-#ground,.veil{inset:auto;left:0;right:0;top:-140px;bottom:-180px}
-#veilTop{-webkit-mask-image:linear-gradient(#000 calc(var(--a,0px) + 140px),transparent calc(var(--b,0px) + 140px));mask-image:linear-gradient(#000 calc(var(--a,0px) + 140px),transparent calc(var(--b,0px) + 140px))}
-#veilBot{-webkit-mask-image:linear-gradient(transparent calc(var(--a,100vh) + 140px),#000 calc(var(--b,100vh) + 140px)),linear-gradient(90deg,#000 var(--c,100vw),transparent var(--d,100vw));mask-image:linear-gradient(transparent calc(var(--a,100vh) + 140px),#000 calc(var(--b,100vh) + 140px)),linear-gradient(90deg,#000 var(--c,100vw),transparent var(--d,100vw))}
-#veilCol{-webkit-mask-image:linear-gradient(#000 calc(var(--a,0px) + 140px),transparent calc(var(--b,0px) + 140px)),linear-gradient(90deg,#000 var(--c,0px),transparent var(--d,0px));mask-image:linear-gradient(#000 calc(var(--a,0px) + 140px),transparent calc(var(--b,0px) + 140px)),linear-gradient(90deg,#000 var(--c,0px),transparent var(--d,0px))}
+html{background:#f5f3ea}
 /* iPhone Safari paints its status bar and bottom toolbar a flat paper colour (fixed layers can't reach under them),
    so the textured wall, the logo light and the leaf shadow melt into that colour at the top and bottom edges instead of stopping on a line */
 #edgefade{display:none}

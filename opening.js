@@ -48,6 +48,7 @@ const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)'),touch=matchMedi
 function autoLight(){return touch.matches||root.classList.contains('is-m')}
 let orbit=0,last=0,phase=0;
 function drift(t){
+ if(window.visualViewport&&visualViewport.scale>1.01){last=0;orbit=requestAnimationFrame(drift);return}   // pinched in: hold the light still (each frame re-renders the logo and copies it four times)
  if(!last||t-last>=32){
   phase+=last?Math.min(64,t-last)*.00026:0;last=t;
   x=ax=bx=tx=.68+.37*Math.cos(phase)+.54*Math.sin(phase);

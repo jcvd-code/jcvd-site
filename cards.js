@@ -35,7 +35,7 @@
   }
   var t = 0;
   new MutationObserver(function () { if (!t) t = requestAnimationFrame(function () { t = 0; scan(); }); }).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener("resize", function () { setTimeout(scan, 200); });
+  window.addEventListener("resize", function () { if (window.visualViewport && visualViewport.scale > 1.01) return; setTimeout(scan, 200); });   // pinch-zoom: nothing changed
   window.addEventListener("scroll", function () { if (!t) t = requestAnimationFrame(function () { t = 0; flips(); }); }, { passive: true });
   scan();
 })();

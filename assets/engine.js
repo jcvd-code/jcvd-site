@@ -528,7 +528,7 @@
     var isD = mode === "d", M2 = SYS.m, D = SYS.d;
     nodes.forEach(function (nd) { nd.hidden = true; }); cum = cum.map(function () { return 0; });   // built page: plain scrolling
     $("#crumb").style.display = "none";
-    if (cs) caseNavFor(o.caseI);
+    CASE_NAVPOS = null; if (cs) caseNavFor(o.caseI);
     if (isD) return collectionD(col, cs, open);
     var y, tx = 20, tw = 362;
     var top = M2.logoBot + ST() + M2.m;
@@ -542,8 +542,7 @@
     // title + text under the photo
     y = heroBot;
     if (cs) {
-      var lb = caseLabel(cs, tx, y, tw); y += lb.n.offsetHeight;   // label, the date right under it, one blank line, the story
-      var tt = mText(cs.when.toUpperCase(), tx, y, tw, { s: 13, lh: 19.5 }); y += tt.n.offsetHeight + 23;
+      var lb = caseLabel(cs, tx, y, tw); y += lb.n.offsetHeight + 23;   // label / client / date, one blank line, the story
       var d = mText(caseHtml(cs), tx, y, tw, { s: 15, lh: 23, align: "justify" }); wireLinks(d.n); y += d.n.offsetHeight + 23;
       y = standout(cs, tx, y, tw, open) ;
     } else {
@@ -567,9 +566,12 @@
     footerM(bot + M2.l);
   }
   /* "CASE STUDY 2: MARKET ENTRY": the name one weight up; a click goes back to all the case studies */
-  function caseLabel(cs, x, y, w) {
-    var m = /^(Case study \d+:\s*)(.*)$/i.exec(cs.label), html = m ? m[1].toUpperCase() + '<span class="csn">' + m[2].toUpperCase() + "</span>" : cs.label.toUpperCase();
-    var nd = mText(html, x, y, w, { s: 13, lh: 19.5 }); if (mode === "d") nd.n.style.fontSize = "16px";
+  function caseLabel(cs, x, y, w) {   // three lines, no gaps: CASE STUDY n: NAME (small) / the client (label size) / the date (small)
+    var m = /^(Case study \d+:\s*)(.*)$/i.exec(cs.label), l1 = m ? m[1].toUpperCase() + '<span class="csn">' + m[2].toUpperCase() + "</span>" : cs.label.toUpperCase();
+    var big = mode === "d" ? [16, 21] : [13, 19.5], sm = [big[0] - 3, big[0] === 16 ? 17 : 15];
+    var ln = function (h, f) { return '<span style="display:block;font-size:' + f[0] + "px;line-height:" + f[1] + 'px">' + h + "</span>"; };
+    var ttl = /^[a-z]/.test(cs.title) ? cs.title : cs.title.toUpperCase();   // eie. keeps its lower case
+    var nd = mText(ln(l1, sm) + ln(ttl, big) + ln(cs.when.toUpperCase(), sm), x, y, w, { s: 13, lh: 19.5 }); nd.n.classList.add("caselbl");
     go(nd, function () { nav("projects"); }); return nd;
   }
   /* the standout last line: "Explore their pieces" (unfolds the products) or, for case study 1, the catalog request */
@@ -653,7 +655,7 @@
     var fitted = false;
     function fit() {
       var x0, Wh;
-      if (isD) { x0 = LB - RDX(); Wh = 1440 + EX - LB; } else { x0 = -PADX; Wh = window.innerWidth / scale; }
+      if (isD) { x0 = LB - RDX(); Wh = 1440 + EX - LB; } else { x0 = -PADX; Wh = vwNow() / scale; }
       if (isD) k = Math.min(1.12, Wh / B[2]);   // 20% larger than drawn where the screen allows; never over the text column
       H = B[3] * k;
       var vbW = Wh / k, vbL = isD ? 1440 - vbW : x0, E = isD ? 0 : vbL + vbW - 402, EL = isD ? 0 : vbL;   // desktop: the whole construction sits on the right edge, as drawn
@@ -688,10 +690,10 @@
       if (dL > 0) nodes.forEach(function (nd) { var rL = rectOf(nd.e, nd.e.f[L].g); if (nd === host || nd.hidden || rL[1] < oldBotL - 2 || ((rL[0] + rL[2]) / 2 < LB && !(nd.e.k === "box" || nd.e.k === "vtext" || /EXPLORE PRODUCTS|REACH OUT|TO EXPLORE A CUSTOM/.test(nd.e.txt || ""))) || /^JCVD, LLC/.test(nd.e.txt || "")) return;   // right column, plus the explore-products card that travels with the case studies
         nd.e = Object.assign({}, nd.e, { f: nd.e.f.map(function (f) { var g = Object.assign({}, f.g); if (g.c1 !== undefined) { g.c1 += dL; g.c3 += dL; } if (g.cy !== undefined) g.cy += dL; if (g.y !== undefined) g.y += dL; return { o: f.o, g: g }; }) }); });
     }
-    var H0 = H, VW0 = window.innerWidth, VH0 = window.innerHeight;
-    CATFIT = function () { if (!document.body.contains(host.n)) return;
+    var H0 = H, VW0 = vwNow(), VH0 = window.innerHeight;
+    CATFIT = function () { if (!document.body.contains(host.n) || zoomed()) return;   // pinch-zoom: nothing to re-fit
       fit();
-      if (Math.abs(H - H0) > 1 || Math.abs(window.innerWidth - VW0) > 2 || (isD && Math.abs(window.innerHeight - VH0) > 2)) {   // (phone: toolbars change the height while scrolling, so only width counts there)   // any change of window size: the catalog's place was measured for the old one, so the page is rebuilt   // the construction changed height: rebuild the page so the sections are stacked again, keeping the reader's place
+      if (Math.abs(H - H0) > 1 || Math.abs(vwNow() - VW0) > 2 || (isD && Math.abs(window.innerHeight - VH0) > 2)) {   // (phone: toolbars change the height while scrolling, so only width counts there)   // any change of window size: the catalog's place was measured for the old one, so the page is rebuilt   // the construction changed height: rebuild the page so the sections are stacked again, keeping the reader's place
         var mx = Math.max(1, document.documentElement.scrollHeight - innerHeight), f = scrollY / mx;
         go_(false); requestAnimationFrame(function () { window.scrollTo(0, f * Math.max(0, document.documentElement.scrollHeight - innerHeight)); });
       } else render(); };
@@ -828,8 +830,7 @@
     // text, measured, then placed so its last line sits on the bottom line
     var blocks = [];
     if (cs) {
-      blocks.push([caseLabel(cs, tx, 0, tw), 0]);
-      var dt = mText(cs.when.toUpperCase(), tx, 0, tw, { s: 13, lh: 21 }); dt.n.style.fontSize = "16px"; blocks.push([dt, 23]);
+      blocks.push([caseLabel(cs, tx, 0, tw), 23]);
       var bd = mText(caseHtml(cs), tx, 0, tw, { s: 15, lh: 23, align: "justify" }); wireLinks(bd.n); bd.n.classList.add("j"); blocks.push([bd, 23]);
       var marker = nodes.length, sy = standout(cs, tx, 0, tw, open), extra = nodes.slice(marker);
       extra.forEach(function (nd, k) { blocks.push([nd, k === extra.length - 1 ? 0 : 28]); });
@@ -839,6 +840,7 @@
     }
     var hsum = 0; blocks.forEach(function (b) { hsum += (b[0].n.style.height ? parseFloat(b[0].n.style.height) : b[0].n.offsetHeight) + b[1]; });
     var yy = Math.max(D.menuBot + D.m, bot - hsum);
+    if (cs) { CASE_NAVPOS = [tx - 5, yy - 26 - 16]; caseNav(cnavFn); }   // case arrows: just above the text, on its left edge
     blocks.forEach(function (b) { setGeo(b[0], tx, yy, tw); b[0].wfix = tw; b[0].pin = true; yy += (b[0].n.style.height ? parseFloat(b[0].n.style.height) : b[0].n.offsetHeight) + b[1]; });
     if (cs && !CASE_COL[cs.id] && open) CASE_PRODY = 0;
     if (!open || !col.pieces.length) { if (!cs) allCollectionsD(); COLEND = 0; return; }
@@ -1048,12 +1050,12 @@
   var cnav = document.createElement("div"); cnav.id = "casenav"; chrome.appendChild(cnav);
   var chev = function (d) { return '<svg viewBox="0 0 14 24" width="14" height="24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="' + d + '"/></svg>'; };
   cnav.innerHTML = '<button type="button" data-a="prev" aria-label="Previous">' + chev("M12 2 2 12l10 10") + '</button><button type="button" data-a="next" aria-label="Next">' + chev("M2 2l10 10L2 22") + '</button><button type="button" data-a="close" aria-label="Close"><svg viewBox="0 0 22 22" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 2l18 18M20 2 2 20"/></svg></button>';
-  var cnavFn = {};
+  var cnavFn = {}, CASE_NAVPOS = null;
   $$("button", cnav).forEach(function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); var f = cnavFn[b.dataset.a]; if (f) f(); }); });
   function caseNav(fns, noClose) {
     cnavFn = fns || {}; cnav.style.display = fns ? "flex" : "none";
     $("[data-a=close]", cnav).style.display = fns && fns.close ? "" : "none";
-    cnav.style.transform = mode === "d" ? "translate(" + (SYS.d.right - 60 + EX - (fns && fns.close ? 92 : 56)) + "px," + (SYS.d.menuTop - 62) + "px)"   // desktop: left of the cart, level with the logo
+    cnav.style.transform = mode === "d" && CASE_NAVPOS && fns ? "translate(" + CASE_NAVPOS[0] + "px," + CASE_NAVPOS[1] + "px)" : mode === "d" ? "translate(" + (SYS.d.right - 60 + EX - (fns && fns.close ? 92 : 56)) + "px," + (SYS.d.menuTop - 62) + "px)"   // desktop: left of the cart, level with the logo
       : "translate(" + (382 + EX - (fns && fns.close ? 92 : 56)) + "px," + (SYS.m.logoBot - 25 + ST()) + "px)";
   }
   /* collection lists: new labels; a list that gains a line pushes what sits right under it */
@@ -2220,15 +2222,16 @@
       var p = Math.min(1, Math.abs(v) / 140); hint.style.opacity = p * 0.9;
       hint.className = v > 0 ? "fwd" : "back"; hint.style.setProperty("--p", p);
     }
+    var wheelLock = 0;
     window.addEventListener("wheel", function (e) {
       if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5) return;
-      if (e.target.closest && e.target.closest(".marq")) return;           // the logo strip uses sideways swipes itself
+      if (e.target.closest && e.target.closest(".marq, .hcar")) return;   // the logo strip and the hero photos use sideways swipes themselves           // the logo strip uses sideways swipes itself
       if (stripCtl) { var b = stripCtl.band(); if (e.clientY >= b[0] && e.clientY <= b[1]) return; }
-      var now = performance.now(); if (now - lastT > 260) { acc = 0; fired = false; } lastT = now;
+      var now = performance.now(); if (now < wheelLock) { lastT = now; return; } if (now - lastT > 260) { acc = 0; fired = false; } lastT = now;   // one move per gesture: the trackpad's momentum after a move is ignored
       if (fired) return;
       acc += e.deltaX; show(acc);
       if (Math.abs(acc) > 140) {
-        fired = true; hint.style.opacity = 0;
+        fired = true; hint.style.opacity = 0; wheelLock = now + 900;
         var cm = /^case-(\d)$/.exec(here_());
         if (cm && mode === "d") nav("case-" + ((+cm[1] + (acc < 0 ? -1 : 1) + C.cases.length) % C.cases.length));
         else if (window.top !== window.self) { if (acc < 0) history.back(); else history.forward(); }
