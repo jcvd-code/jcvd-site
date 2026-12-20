@@ -58,6 +58,8 @@
     var safari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua) && !ig;
     SAFE.t = t; SAFE.b = ig ? Math.max(b, 16) : safari ? Math.max(b, 88) : Math.max(b, 24);
   }
+  (function () { var ua = navigator.userAgent; if (/iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("ios");
+    var ef = document.createElement("div"); ef.id = "edgefade"; document.body.insertBefore(ef, document.body.firstChild); })();   // soft fade into Safari's bars
   function ST() { return mode === "m" ? SAFE.t / scale : 0; }
   function vwNow() { return document.documentElement.clientWidth || window.innerWidth; }   // layout width: unaffected by pinch-zoom
   function pickMode() { return (vwNow() <= 760 && viewH()/vwNow()>.73) || (vwNow() < 1080 && viewH()>vwNow()) ? "m" : "d"; }

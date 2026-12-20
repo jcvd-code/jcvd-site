@@ -234,3 +234,7 @@ html{background:linear-gradient(#f5f3eaf0,#f5f3eaf0),url(fibre-4k.webp) center/c
 #veilTop{-webkit-mask-image:linear-gradient(#000 calc(var(--a,0px) + 140px),transparent calc(var(--b,0px) + 140px));mask-image:linear-gradient(#000 calc(var(--a,0px) + 140px),transparent calc(var(--b,0px) + 140px))}
 #veilBot{-webkit-mask-image:linear-gradient(transparent calc(var(--a,100vh) + 140px),#000 calc(var(--b,100vh) + 140px)),linear-gradient(90deg,#000 var(--c,100vw),transparent var(--d,100vw));mask-image:linear-gradient(transparent calc(var(--a,100vh) + 140px),#000 calc(var(--b,100vh) + 140px)),linear-gradient(90deg,#000 var(--c,100vw),transparent var(--d,100vw))}
 #veilCol{-webkit-mask-image:linear-gradient(#000 calc(var(--a,0px) + 140px),transparent calc(var(--b,0px) + 140px)),linear-gradient(90deg,#000 var(--c,0px),transparent var(--d,0px));mask-image:linear-gradient(#000 calc(var(--a,0px) + 140px),transparent calc(var(--b,0px) + 140px)),linear-gradient(90deg,#000 var(--c,0px),transparent var(--d,0px))}
+/* iPhone Safari paints its status bar and bottom toolbar a flat paper colour (fixed layers can't reach under them),
+   so the textured wall, the logo light and the leaf shadow melt into that colour at the top and bottom edges instead of stopping on a line */
+#edgefade{display:none}
+html.ios body.is-m #edgefade{display:block;position:fixed;inset:0;z-index:5;pointer-events:none;background:linear-gradient(#f5f3ea,rgba(245,243,234,.85) 14px,rgba(245,243,234,0) 56px,rgba(245,243,234,0) calc(100% - 64px),rgba(245,243,234,.85) calc(100% - 16px),#f5f3ea)}
