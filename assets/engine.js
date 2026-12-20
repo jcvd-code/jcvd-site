@@ -42,6 +42,13 @@
 
   /* the height that is really visible (in-app browsers report toolbars and overlays differently) */
   function zoomed() { return !!(window.visualViewport && window.visualViewport.scale > 1.01); }   // the visitor pinched in
+  /* pinch-zoom on a phone: the browser redraws every layer at the zoomed size. Masked, filtered and full-screen layers
+     (the paper veils, the torn photo edges, the soft shadows, the leaf shadow) are not tiled, so at 3-5x they need hundreds
+     of MB each and iOS kills the tab ("A problem repeatedly occurred"). While zoomed in they are switched off. */
+  (function () { var mark = function () { var z = zoomed(); if (z !== document.documentElement.classList.contains("zoomed")) document.documentElement.classList.toggle("zoomed", z); };
+    if (window.visualViewport) { window.visualViewport.addEventListener("resize", mark); window.visualViewport.addEventListener("scroll", mark, { passive: true }); }
+    window.addEventListener("touchmove", function (e) { if (e.touches.length > 1) document.documentElement.classList.add("zoomed"); }, { passive: true });   // two fingers down: switch them off before the zoom even starts
+    window.addEventListener("touchend", function () { setTimeout(mark, 400); }, { passive: true }); })();
   function viewH() {
     if (zoomed()) return document.documentElement.clientHeight;   // pinch-zoom: keep the page's own size, don't re-lay it out
     var h = [window.innerHeight, document.documentElement.clientHeight || 1e9];
@@ -58,8 +65,7 @@
     var safari = ios && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua) && !ig;
     SAFE.t = t; SAFE.b = ig ? Math.max(b, 16) : safari ? Math.max(b, 88) : Math.max(b, 24);
   }
-  (function () { var ua = navigator.userAgent; if (/iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("ios");
-    var ef = document.createElement("div"); ef.id = "edgefade"; document.body.insertBefore(ef, document.body.firstChild); })();   // soft fade into Safari's bars
+  (function () { var ua = navigator.userAgent; if (/iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("ios"); })();
   function ST() { return mode === "m" ? SAFE.t / scale : 0; }
   function vwNow() { return document.documentElement.clientWidth || window.innerWidth; }   // layout width: unaffected by pinch-zoom
   function pickMode() { return (vwNow() <= 760 && viewH()/vwNow()>.73) || (vwNow() < 1080 && viewH()>vwNow()) ? "m" : "d"; }

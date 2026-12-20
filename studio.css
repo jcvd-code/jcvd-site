@@ -229,7 +229,11 @@ a.pl:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-t
 .el.catbox{background:var(--btn-face);border-radius:var(--cut-corner);box-shadow:var(--rim);padding:26px 28px 22px;box-sizing:border-box}
 .el.catbox.cc:hover{filter:drop-shadow(-2px 3px 3px #41382924) drop-shadow(-4px 7px 9px #41382912)}
 html{background:#f5f3ea}
-/* iPhone Safari paints its status bar and bottom toolbar a flat paper colour (fixed layers can't reach under them),
-   so the textured wall, the logo light and the leaf shadow melt into that colour at the top and bottom edges instead of stopping on a line */
-#edgefade{display:none}
-html.ios body.is-m #edgefade{display:block;position:fixed;inset:0;z-index:5;pointer-events:none;background:linear-gradient(#f5f3ea,rgba(245,243,234,.85) 14px,rgba(245,243,234,0) 56px,rgba(245,243,234,0) calc(100% - 64px),rgba(245,243,234,.85) calc(100% - 16px),#f5f3ea)}
+/* pinch-zoom (see zoomed() in engine.js): heavy layers off while the page is magnified */
+html.zoomed .veil,html.zoomed #canopy,html.zoomed .tornfib,html.zoomed #ground:after,html.zoomed #cart:after{display:none!important}
+html.zoomed #stage img,html.zoomed #stagefix img{-webkit-mask-image:none!important;mask-image:none!important}
+html.zoomed .cc,html.zoomed .catc .ccard,html.zoomed .el.catbox{filter:none!important}
+html.zoomed #menupanel.cc::before,html.zoomed .dropmenu.cc::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.zoomed .el{will-change:auto!important}
+/* phones: a 2K paper texture (the 4K one alone takes 33 MB of memory once decoded) */
+body.is-m{--grain:url(fibre-2k.webp)}

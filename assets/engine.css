@@ -135,7 +135,7 @@ body.is-m .mn { transition: transform .55s var(--ease), opacity .45s, font-size 
 .catx:hover { color: #111; }
 .cdate { font-size: .85em; }
 .el.flogo, [aria-label="JCVD"] { cursor: pointer; }
-body.home.is-m { overflow: hidden; height: 100%; overscroll-behavior: none; touch-action: none; position: fixed; inset: 0; }
+body.home.is-m { overflow: hidden; overscroll-behavior: none; touch-action: none; }   /* not position:fixed: a fixed page makes iPhone Safari paint flat bars over the status bar and toolbar */
 html:has(body.home.is-m) { overflow: hidden; height: 100%; }
 .el.v.vtop > span { text-align: end; }   /* label starts at the photo's top edge */
 #swipehint { position: fixed; top: 50%; width: 38px; height: 38px; margin-top: -19px; border-radius: 50%; background: rgba(249,248,246,.92); box-shadow: 0 2px 10px rgba(0,0,0,.08); z-index: 80; opacity: 0; pointer-events: none; transition: opacity .2s; display: grid; place-items: center; font-size: 18px; color: #111; }
