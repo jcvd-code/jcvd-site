@@ -237,3 +237,13 @@ html.zoomed #menupanel.cc::before,html.zoomed .dropmenu.cc::before{-webkit-backd
 html.zoomed .el{will-change:auto!important}
 /* phones: a 2K paper texture (the 4K one alone takes 33 MB of memory once decoded) */
 body.is-m{--grain:url(fibre-2k.webp)}
+/* phones: the paper is the page's own background (it scrolls with the page and runs under Safari's status bar and toolbar).
+   Nothing fixed and coloured touches the top or bottom edge, since iPhone Safari covers those edges with a flat colour band. */
+html:has(>body.is-m){background-color:#f5f3ea;background-image:linear-gradient(rgba(245,243,234,.939),rgba(245,243,234,.939)),url(fibre-tile.webp);background-size:100% 100%,100vw auto;background-repeat:no-repeat,repeat-y;background-position:0 0,center top}
+body.is-m{background:transparent}
+body.is-m #ground{display:none}
+body.is-m #veilTop{top:env(safe-area-inset-top,0px);-webkit-mask-image:linear-gradient(#000 calc(var(--a,0px) - env(safe-area-inset-top,0px)),transparent calc(var(--b,0px) - env(safe-area-inset-top,0px)));mask-image:linear-gradient(#000 calc(var(--a,0px) - env(safe-area-inset-top,0px)),transparent calc(var(--b,0px) - env(safe-area-inset-top,0px)))}
+.veil:not(.on){visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.veil.on{visibility:visible;transition:opacity .35s,visibility 0s}
+body:not(.cart-open) #scrim{visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+body.home.is-m #canopy{position:absolute}
