@@ -248,3 +248,7 @@ html,body,#ground,.veil,#cart{background-color:var(--wallc)!important}
 /* phone home: the texture and leaf shadow fade softly into the colour Safari paints behind the clock */
 #edgefade{display:none}
 html.ios body.home.is-m #edgefade{display:block;position:fixed;left:0;right:0;top:0;height:72px;z-index:5;pointer-events:none;background:linear-gradient(var(--wallc),rgba(238,236,228,.82) 16px,rgba(238,236,228,.35) 42px,rgba(238,236,228,0))}
+/* ADD TO CART: a deeper shadow, so it sits further off the page */
+.atc.atc2.cc{filter:drop-shadow(-2px 4px 4px #41382942) drop-shadow(-5px 10px 14px #41382928)!important}
+.atc.atc2.cc:hover{filter:drop-shadow(-3px 5px 5px #4138294d) drop-shadow(-7px 13px 17px #41382930)!important}
+.atc.atc2.cc:active{filter:drop-shadow(-1px 2px 2px #41382938)!important}
