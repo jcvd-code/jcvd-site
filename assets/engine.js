@@ -2264,7 +2264,38 @@
   window.addEventListener("orientationchange", onResize);
   if (window.visualViewport) window.visualViewport.addEventListener("resize", onResize);   // (no work on visualViewport scroll: it fires on every iOS scroll frame)
   setTimeout(onResize, 600); setTimeout(onResize, 1500);   // in-app browsers settle their toolbars after load
-  layout(); drawCart(); go_(false);
+  /* live stock: Shopify says which products can still be bought, so a sale (or a restock) shows on the site by itself.
+     The storefront's public, token-free product API is asked once per visit; the last answer is remembered so the
+     next visit starts right; if Shopify can't be reached, the sold flags written in content.js stand. */
+  var STOCK = (function () {
+    var S = C.shop || {}, V = S.variants || {}, KEY = "jcvd-stock-v1", ids = {}, list = [];
+    Object.keys(V).forEach(function (pid) { var v = V[pid]; (typeof v === "object" ? Object.keys(v).map(function (k) { return v[k]; }) : [v]).forEach(function (id) { ids[id] = pid; list.push(id); }); });
+    function apply(map, price) {   // map: product id -> true (can be bought) / false (sold out); price: product id -> Shopify price; returns whether anything changed
+      var changed = false; price = price || {};
+      Object.keys(map).forEach(function (pid) { var p = C.products[pid]; if (!p) return; var sold = !map[pid]; if (!!p.soldOut !== sold) { p.soldOut = sold; changed = true; }
+        if (!sold && price[pid] && p.price !== price[pid]) { p.price = price[pid]; changed = true; } });   // the price follows Shopify too
+      return changed;
+    }
+    try { var c = JSON.parse(localStorage.getItem(KEY) || "null"); if (c && c.t > Date.now() - 7 * 864e5) apply(c.m, c.p); } catch (e) {}
+    function fetchNow() {
+      if (!S.domain || !list.length || !window.fetch) return;
+      var q = "{ nodes(ids:[" + list.map(function (id) { return '"gid://shopify/ProductVariant/' + id + '"'; }).join(",") + "]){ ... on ProductVariant { id availableForSale price { amount } } } }";
+      fetch("https://" + S.domain + "/api/2025-07/graphql.json", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query: q }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var nodes = j && j.data && j.data.nodes; if (!nodes) return;
+          var map = {}, price = {};
+          nodes.forEach(function (n) { if (!n || !n.id) return; var pid = ids[n.id.split("/").pop()]; if (!pid) return; map[pid] = !!map[pid] || !!n.availableForSale;   // a product with colours is sold out only when every colour is
+            var a = n.price && parseFloat(n.price.amount); if (a) price[pid] = Math.round(a * 100) / 100; });
+          try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), m: map, p: price })); } catch (e) {}
+          if (apply(map, price) && /^(collection|partner|products|product|case|collections)/.test(scName || "")) {   // the page on screen shows stock: draw it again, at the same place
+            var y = window.scrollY; go_(false); requestAnimationFrame(function () { window.scrollTo(0, y); });
+          }
+        }).catch(function () {});
+    }
+    return { fetch: fetchNow };
+  })();
+  layout(); drawCart(); go_(false); STOCK.fetch();
   /* Projects is laid out from measured text heights: once the web fonts have arrived, lay it out again with the real ones */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (current === "projects") { var y0 = window.scrollY; go_(false); window.scrollTo(0, y0); } });
   /* first load of Home: background, then J, C, V, D, then the sentence, then the menu, each after the previous has loaded */
