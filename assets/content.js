@@ -50,8 +50,8 @@ window.JCVD = {
       released: "Released in December 2026.",
       pieces: [
         { product: "023", img: "cut-023-e.webp", x: 25, y: 115, w: 150, h: 98, lx: 33, ly: 232 },
-        { product: "020", img: "cut-020.webp", x: 197, y: 0, w: 210, h: 226, lx: 225, ly: 233 },
-        { product: "022", img: "cut-022.webp", x: 6, y: 294, w: 193, h: 169, lx: 33, ly: 466 },
+        { product: "022", img: "cut-022.webp", x: 205, y: 57, w: 193, h: 169, lx: 225, ly: 233 },
+        { product: "020", img: "cut-020.webp", x: 6, y: 272, w: 178, h: 191, lx: 33, ly: 466 },
         { product: "021", img: "cut-021.webp", x: 209, y: 265, w: 173, h: 189, lx: 225, ly: 464 },
         { product: "019", img: "cut-019.webp", x: 16, y: 554, w: 157, h: 121, lx: 37, ly: 701 }
       ] },
@@ -62,10 +62,10 @@ window.JCVD = {
       desc: "A mini-drop highlighting the natural imperfections of the latex-coating process. Each one-of-a-kind Carta presents unique texture created where the dyed latex didn’t fully coat the cotton canvas underneath.",
       released: "Released in September 2026.",
       pieces: [
-        { product: "018", img: "cut-018-v2.webp", x: 32, y: 32, w: 130, h: 96, lx: 33, ly: 137 },
-        { product: "017", img: "cut-017-v2.webp", x: 226, y: 33, w: 134, h: 91, lx: 225, ly: 138 },
-        { product: "016", img: "cut-volta-016-flat.webp", x: 32, y: 190, w: 129, h: 225, lx: 33, ly: 424 },
-        { product: "keychain", img: "cut-keychain-r15.webp", x: 225, y: 228, w: 63, h: 149, lx: 225, ly: 424 }
+        { product: "016", img: "cut-volta-016-flat.webp", x: 32, y: 32, w: 129, h: 225, lx: 33, ly: 266 },
+        { product: "017", img: "cut-017-v2.webp", x: 226, y: 166, w: 134, h: 91, lx: 225, ly: 266 },
+        { product: "018", img: "cut-018-v2.webp", x: 32, y: 395, w: 130, h: 96, lx: 33, ly: 500 },
+        { product: "keychain", img: "cut-keychain-r15.webp", x: 225, y: 342, w: 63, h: 149, lx: 225, ly: 500 }
       ] },
     { handle: "primavera-2026", label: "PRIMAVERA 26", heroes: ["hero-primavera-1.jpg", "hero-primavera-2.jpg", "hero-primavera-3.jpg", "hero-primavera-4.jpg", "hero-primavera-5.jpg", "hero-primavera-6.jpg", "hero-primavera-7.jpg", "hero-primavera-8.jpg"],
       desc: "My début collection. Introducing the Carta and Volta handbags, with three one-of-a-kind pieces made with LaVeg — cotton coated in natural latex — and adorned with bespoke ceramics by artist Nathalyn Nunoo.",
