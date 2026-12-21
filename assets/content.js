@@ -49,11 +49,11 @@ window.JCVD = {
       desc: "The Carta handbag gets re-imagined in two new skins: a black version with irregular dye marks and an undyed version with tattoos by artist Sam Dior. These bags explore the idea of skin as textile, introducing natural latex sheet as a material with endless design applications.",
       released: "Released in December 2026.",
       pieces: [
-        { product: "023", img: "cut-023-e.webp", x: 25, y: 115, w: 150, h: 98, lx: 33, ly: 232 },
-        { product: "022", img: "cut-022.webp", x: 205, y: 57, w: 193, h: 169, lx: 225, ly: 233 },
-        { product: "020", img: "cut-020.webp", x: 6, y: 272, w: 178, h: 191, lx: 33, ly: 466 },
-        { product: "021", img: "cut-021.webp", x: 209, y: 265, w: 173, h: 189, lx: 225, ly: 464 },
-        { product: "019", img: "cut-019.webp", x: 16, y: 554, w: 157, h: 121, lx: 37, ly: 701 }
+        { product: "023", img: "cut-023-e.webp", x: 25, y: 117, w: 150, h: 98, lx: 33, ly: 233 },
+        { product: "022", img: "cut-022.webp", x: 205, y: 77, w: 193, h: 169, lx: 225, ly: 233 },
+        { product: "020", img: "cut-020.webp", x: -1.5, y: 218.6, w: 210.5, h: 226.5, lx: 33, ly: 450 },
+        { product: "021", img: "cut-021.webp", x: 209, y: 265, w: 173, h: 189, lx: 225, ly: 450 },
+        { product: "019", img: "cut-019.webp", x: 16, y: 519, w: 157, h: 121, lx: 33, ly: 649 }
       ] },
     { handle: "oca", label: "OCA", heroes: ["hero-oca-s1.jpg", "hero-oca-s2.jpg", "hero-oca-s3.jpg", "hero-oca-s4.jpg", "hero-oca-s5.jpg", "hero-oca-s6.jpg", "hero-oca-s7.jpg", "hero-oca-s8.jpg", "hero-oca-s9.jpg", "hero-oca-s10.jpg", "hero-oca-s11.jpg", "hero-oca-s12.jpg"],
       desc: "My runway début. These bags were part of the no.WasTee fashion show at Brazil Eco Fashion Week, held at Niemeyer’s iconic Oca in São Paulo. The Carta and Volta took on new materials and sizes, and we introduced a new bag design: the pochete de peixe.",
