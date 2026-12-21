@@ -66,6 +66,7 @@
     SAFE.t = t; SAFE.b = ig ? Math.max(b, 16) : safari ? Math.max(b, 88) : Math.max(b, 24);
   }
   (function () { var ua = navigator.userAgent; if (/iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("ios"); })();
+  (function () { var ef = document.createElement("div"); ef.id = "edgefade"; document.body.insertBefore(ef, document.body.firstChild); })();   // phone home: soft fade into Safari's top bar
   function ST() { return mode === "m" ? SAFE.t / scale : 0; }
   function vwNow() { return document.documentElement.clientWidth || window.innerWidth; }   // layout width: unaffected by pinch-zoom
   function pickMode() { return (vwNow() <= 760 && viewH()/vwNow()>.73) || (vwNow() < 1080 && viewH()>vwNow()) ? "m" : "d"; }
@@ -1008,12 +1009,12 @@
       /* price block: beside a portrait photo (left of it, level with its bottom); above a landscape one (right-aligned to it) */
       var BW = 230, iq = null, btn = null, op = null;
       if (!p.soldOut && !p.price) { iq = mText('<a href="' + inqHref() + '" target="_blank" rel="noopener"><u>INQUIRE</u></a>', 0, 0, BW, { s: 15, lh: 24 }); iq.n.style.textAlign = "right"; iqA = $("a", iq.n); }
-      else if (!p.soldOut) { btn = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', 0, 0, 150, { s: 15, lh: 34 }); btn.n.classList.add("atc", "atc2", "atcd"); go(btn, function () { cartAdd(id, opt); }); }
+      else if (!p.soldOut) { btn = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', 0, 0, 210, { s: 15, lh: 48 }); btn.n.classList.add("atc", "atc2", "atcd"); btn.n.style.fontSize = 1.4 * (parseFloat(getComputedStyle(btn.n).fontSize) || 15) + "px"; go(btn, function () { cartAdd(id, opt); }); }
       var pr = mText(p.soldOut ? "<i>out of stock</i>" : p.price ? "$" + p.price : "", 0, 0, BW, { s: p.soldOut ? 18 : 24, lh: p.soldOut ? 27 : 30 }); pr.n.style.textAlign = "right";
       if (optHtml) { op = mText(optHtml, 0, 0, BW, { s: 12, lh: 22 }); op.n.style.textTransform = "uppercase"; op.n.style.whiteSpace = "normal"; op.n.style.textAlign = "right"; wireOpts(op); }
       var placePrice = function (RX, by) {
         if (iq) { setGeo(iq, RX - BW, by - 24, BW); by -= 24 + 14; }
-        if (btn) { setGeo(btn, RX - 150, by - 34, 150); by -= 34 + 16; }
+        if (btn) { setGeo(btn, RX - 210, by - 48, 210); by -= 48 + 16; }   // 1.4x the first size
         setGeo(pr, RX - BW, by - pr.n.offsetHeight, BW); by -= pr.n.offsetHeight + 14;
         if (op) setGeo(op, RX - BW, by - op.n.offsetHeight, BW);
         [iq, btn, pr, op].forEach(function (q) { if (q) { q.e.ralign = 1; q.pin = true; } });
@@ -1033,12 +1034,12 @@
       if (col) mText('<a class="go" data-to="c-' + col.handle + '">' + col.label.replace(/ 26$/, " 2026") + "</a>", L0, y + 29, 200, { s: 13, lh: 16 });
       var prm = mText(p.soldOut ? "<i>out of stock</i>" : p.price ? "$" + p.price : "<i>price on request</i>", R0 - 160, y + 27, 160, { s: 13, lh: 19.5 }); prm.n.style.textAlign = "right";
       if (optHtml) {   // variants: a row of choices under the collection name; the picked one is dark and underlined
-        var opm = mText(optHtml, L0, y + 112, CW, { s: 12, lh: 24 });   // choices start under the ADD TO CART button
+        var opm = mText(optHtml, L0, y + 122, CW, { s: 12, lh: 24 });   // choices start under the ADD TO CART button
         opm.n.style.textTransform = "uppercase"; opm.n.style.whiteSpace = "normal"; optExtra = opm.n.offsetHeight + 10; wireOpts(opm);
       }
       if (!p.soldOut && !p.price) { var iqm = mText('<a href="' + inqHref() + '" target="_blank" rel="noopener"><u>INQUIRE</u></a>', R0 - 96, y + 53, 96, { s: 12, lh: 20 }); iqm.n.style.textAlign = "right"; iqA = $("a", iqm.n); }
-      else if (!p.soldOut) { var btnm = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', R0 - 112, y + 56, 112, { s: 12, lh: 26 }); btnm.n.classList.add("atc", "atc2", "atcm"); go(btnm, function () { cartAdd(id, opt); }); }
-      y += 56 + 28 + 48 + optExtra;   // the text starts 48 under the (small) button; a long list of colours pushes it down
+      else if (!p.soldOut) { var btnm = mText('<svg viewBox="0 0 96 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 .6H95.4C95.8 12 92 19.4 80 19.4H2C1.2 19.4 .6 18.8 .6 18V2C.6 1.2 1.2 .6 2 .6Z"/></svg><span>ADD TO CART</span>', R0 - 157, y + 66, 157, { s: 12, lh: 36 }); btnm.n.classList.add("atc", "atc2", "atcm"); btnm.n.style.fontSize = 1.4 * (parseFloat(getComputedStyle(btnm.n).fontSize) || 13) + "px"; go(btnm, function () { cartAdd(id, opt); }); }
+      y += 66 + 36 + 48 + optExtra;   // the text starts 48 under the (small) button; a long list of colours pushes it down
       if (p.desc) { var dm = mText(p.desc, L0, y, CW, { s: 15, lh: 23, align: "justify" }); y += dm.n.offsetHeight + M2.l; }
     }
     var acc = mText(accHtml, L0, y, CW, { s: 13, lh: 19.5 });

@@ -245,3 +245,6 @@ body:not(.cart-open) #scrim{visibility:hidden;transition:opacity .4s,visibility 
 body.is-m{--wall:url(fibre-wall-2k.webp)}
 html,body,#ground,.veil,#cart{background-color:var(--wallc)!important}
 #ground:after,.veil:after,#cart:after{background-image:var(--wall);opacity:.469}
+/* phone home: the texture and leaf shadow fade softly into the colour Safari paints behind the clock */
+#edgefade{display:none}
+html.ios body.home.is-m #edgefade{display:block;position:fixed;left:0;right:0;top:0;height:72px;z-index:5;pointer-events:none;background:linear-gradient(var(--wallc),rgba(238,236,228,.82) 16px,rgba(238,236,228,.35) 42px,rgba(238,236,228,0))}
