@@ -66,6 +66,7 @@
     SAFE.t = t; SAFE.b = ig ? Math.max(b, 16) : safari ? Math.max(b, 88) : Math.max(b, 24);
   }
   (function () { var ua = navigator.userAgent; if (/iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add("ios"); })();
+  (function () { var tc = document.createElement("div"); tc.id = "topcover"; document.body.insertBefore(tc, document.body.firstChild); })();   // phone: paper behind the clock, so the page scrolls away under it
   (function () { var ef = document.createElement("div"); ef.id = "edgefade"; document.body.insertBefore(ef, document.body.firstChild); })();   // phone home: soft fade into Safari's top bar
   function ST() { return mode === "m" ? SAFE.t / scale : 0; }
   function vwNow() { return document.documentElement.clientWidth || window.innerWidth; }   // layout width: unaffected by pinch-zoom

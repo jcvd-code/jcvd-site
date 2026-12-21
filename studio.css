@@ -252,3 +252,8 @@ html.ios body.home.is-m #edgefade{display:block;position:fixed;left:0;right:0;to
 .atc.atc2.cc{filter:drop-shadow(-2px 4px 4px #41382942) drop-shadow(-5px 10px 14px #41382928)!important}
 .atc.atc2.cc:hover{filter:drop-shadow(-3px 5px 5px #4138294d) drop-shadow(-7px 13px 17px #41382930)!important}
 .atc.atc2.cc:active{filter:drop-shadow(-1px 2px 2px #41382938)!important}
+/* phone pages that scroll: a strip of paper that travels with the page and always sits just above the screen's top edge,
+   under the clock, so photos and text scrolling up vanish behind paper there too (a fixed layer can't reach that strip) */
+#topcover{display:none}
+body.is-m:not(.home) #topcover{display:block;position:-webkit-sticky;position:sticky;top:0;height:0;z-index:3;pointer-events:none}
+body.is-m:not(.home) #topcover::before{content:"";position:absolute;left:0;right:0;bottom:-28px;height:220px;background:var(--wallc) url(fibre-flat-2k.webp) center top/auto 100vh;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
