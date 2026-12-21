@@ -2162,7 +2162,8 @@
   };
   (function () {   // cart: the essentials before checkout
     var sp = $("#cart footer > span"); if (!sp) return;
-    sp.innerHTML = 'U.S. shipping: free on orders of $150+, otherwise $10. Express $30.<br>All sales are final. Outside the U.S.? <a href="' + C.links.whatsapp + '" target="_blank" rel="noopener"><u>Message me for a quote</u></a>.<br>Sales tax is calculated at checkout. <button type="button" class="pol"><u>Policies</u></button>';
+    var xmas = Date.now() < new Date(2026, 11, 29).getTime() ? 'Products purchased the week of Christmas will be shipped on Monday, Dec 28.<br>' : '';   // disappears by itself after the 28th
+    sp.innerHTML = xmas + 'U.S. shipping: free on orders of $150+, otherwise $10. Express $30.<br>All sales are final. Outside the U.S.? <a href="' + C.links.whatsapp + '" target="_blank" rel="noopener"><u>Message me for a quote</u></a>.<br>Sales tax is calculated at checkout. <button type="button" class="pol"><u>Policies</u></button>';
   })();
   $("#cart .pol").onclick = function () { nav.fromCart = true; document.body.classList.remove("cart-open"); nav("policies"); };
 
