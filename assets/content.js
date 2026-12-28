@@ -84,7 +84,7 @@ window.JCVD = {
         { product: "archive-drive", img: "cut-drive.webp", x: 222, y: 85, w: 150, h: 101, lx: 250, ly: 200 }
       ] },
     { handle: "eie", label: "eie.", partner: "eie", heroes: ["eie-hands.jpg", "hero-eie-4.jpg", "eie-collage.jpg", "eie-duo.jpg", "eie-e02-model.jpg", "hero-eie.jpg", "cs2-wall.jpg", "eie-neck.jpg"],
-      desc: "This designer-led brand makes wearable artifacts with Brazilian metals, stones, glass, seeds, and organic matter. The two founders handmake all pieces in small batches with a lot of care, desire e pouquinho de maldade. JCVD is proud to bring eie. from Belo Horizonte to the global market.",
+      desc: "This designer-led brand makes wearable artifacts with Brazilian metals, stones, glass, seeds, and organic matter. The two founders handmake all pieces in small batches with a lot of care, desire e um pouquinho de maldade. JCVD is proud to bring eie. from Belo Horizonte to the global market.",
       released: "",
       pieces: [
         { product: "eie-n02", img: "cut-eie-n02-hd.webp", x: 24, y: 20, w: 121, h: 151, lx: 33, ly: 180 },
