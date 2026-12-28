@@ -101,7 +101,7 @@ window.JCVD = {
         { product: "eie-n08", img: "cut-eie-n08-v3.webp", x: 218.4, y: 1478.9, w: 133.3, h: 153.2, lx: 223, ly: 1640 },
         { product: "eie-n10", img: "cut-eie-n10-v3.webp", x: 20.8, y: 1771.1, w: 126.6, h: 152.7, lx: 33, ly: 1932 },
         { product: "eie-n11", img: "cut-eie-n11-v3.webp", x: 210.1, y: 1772, w: 149.7, h: 151.9, lx: 223, ly: 1932 },
-        { product: "eie-b02", img: "cut-eie-b02.webp", x: 47, y: 2110, w: 76, h: 105, lx: 33, ly: 2224 }
+        { product: "eie-b02", img: "cut-eie-b02.webp", x: 35.4, y: 2078, w: 99.2, h: 137, lx: 33, ly: 2224 }
       ] }
   ],
 
