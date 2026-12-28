@@ -62,10 +62,10 @@ window.JCVD = {
       desc: "A mini-drop highlighting the natural imperfections of the latex-coating process. Each one-of-a-kind Carta presents unique texture created where the dyed latex didn’t fully coat the cotton canvas underneath.",
       released: "Released in September 2026.",
       pieces: [
-        { product: "016", img: "cut-volta-016-flat.webp", x: 41.5, y: 32, w: 121.1, h: 210.3, lx: 33, ly: 260 },
-        { product: "017", img: "cut-017-v2.webp", x: 215.5, y: 130.5, w: 165, h: 111.8, lx: 225, ly: 260 },
-        { product: "018", img: "cut-018-v2.webp", x: 19.2, y: 346.1, w: 165.3, h: 121.9, lx: 33, ly: 486 },
-        { product: "keychain", img: "cut-keychain-r15.webp", x: 271.9, y: 345.7, w: 52.3, h: 122.7, lx: 225, ly: 486 }
+        { product: "016", img: "cut-volta-016-flat.webp", x: 12, y: 0, w: 129, h: 225, lx: 31, ly: 235 },
+        { product: "017", img: "cut-017-v2.webp", x: 190.3, y: 97.4, w: 177, h: 119.9, lx: 223, ly: 235 },
+        { product: "018", img: "cut-018-v2.webp", x: 17.7, y: 373.9, w: 177.3, h: 130.8, lx: 33, ly: 527 },
+        { product: "keychain", img: "cut-keychain-r15.webp", x: 250.6, y: 373.4, w: 56.2, h: 131.8, lx: 223, ly: 527 }
       ] },
     { handle: "primavera-2026", label: "PRIMAVERA 26", heroes: ["hero-primavera-1.jpg", "hero-primavera-2.jpg", "hero-primavera-3.jpg", "hero-primavera-4.jpg", "hero-primavera-5.jpg", "hero-primavera-6.jpg", "hero-primavera-7.jpg", "hero-primavera-8.jpg"],
       desc: "My début collection. Introducing the Carta and Volta handbags, with three one-of-a-kind pieces made with LaVeg — cotton coated in natural latex — and adorned with bespoke ceramics by artist Nathalyn Nunoo.",

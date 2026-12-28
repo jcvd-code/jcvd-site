@@ -854,13 +854,7 @@
     if (!open || !col.pieces.length) { if (!cs) allCollectionsD(); COLEND = 0; return; }
     // products: the phone arrangement, larger, starting one step under the photo's arrows
     var k = 1.5, x0 = D.right - 402 * k, base = (col.heroes.length ? bot + 60 + D.l : bot - D.heroH), end = base;
-    if (!col.heroes.length) {   // no photo (Outono): the products sit centred in the space beside the text, all on the first screen
-      var ok = col.pieces.filter(function (pc) { return C.products[pc.product]; }), y0 = Math.min.apply(null, ok.map(function (pc) { return Math.min(pc.y, pc.ly); }));
-      var hOf = function (kk) { return Math.max.apply(null, ok.map(function (pc) { return Math.max((pc.y + pc.h) * kk, pc.ly * kk + 2 * 22); })) - y0 * kk; };
-      while (k > 0.8 && hOf(k) > HH) k -= 0.05;
-      base = top + (HH - hOf(k)) / 2 - y0 * k;
-      x0 = (tx + tw + D.m + D.right) / 2 - 201 * k;
-    }
+    // no photo (Outono): same size and right-hand column as the other collections, starting where the photo would
     CASE_PRODY = base; CASE_ROW1 = 0;
     col.pieces.forEach(function (pc) {
       var p = C.products[pc.product]; if (!p) return;
