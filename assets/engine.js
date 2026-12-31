@@ -560,7 +560,7 @@
     var bot = y;
     if (open && col.pieces.length) {               // the products, hand-placed as drawn, then the way to every collection
       var base = y + M2.l; CASE_PRODY = base; CASE_ROW1 = 0;
-      col.pieces.forEach(function (pc) {
+      piecesOrdered(col).forEach(function (pc) {
         var p = C.products[pc.product]; if (!p) return;
         var im = mImg(pc.img, pc.x, base + pc.y, pc.w, pc.h); im.n.firstChild.style.objectFit = "contain"; im.n.firstChild.alt = pTitle(p);
         var lab = mText('<span class="pn">' + pTitle(p) + "</span><br><i>" + (p.soldOut ? "out of stock" : p.price ? "$" + p.price : "price on request") + "</i>", pc.lx, base + pc.ly, 170, { s: 12, lh: 18 });
@@ -830,6 +830,14 @@
       footerM(ly + listH + M2.l);
     }
   }
+  /* a collection's pieces with the sold ones moved to the end: the slots (centre, bottom line, label) stay where they were
+     drawn, and each piece takes the next slot in the new order, sized as drawn */
+  function piecesOrdered(col) {
+    var all = col.pieces.filter(function (pc) { return C.products[pc.product]; });
+    var order = all.filter(function (pc) { return !C.products[pc.product].soldOut; }).concat(all.filter(function (pc) { return C.products[pc.product].soldOut; }));
+    return order.map(function (pc, i) { var s = all[i]; if (pc === s) return pc;
+      return Object.assign({}, pc, { x: s.x + s.w / 2 - pc.w / 2, y: s.y + s.h - pc.h, lx: s.lx, ly: s.ly }); });
+  }
   function collectionD(col, cs, open) {
     var D = SYS.d, tx = D.bodyX, tw = D.bodyW, bot = D.heroBot;
     if (open === undefined) open = true;
@@ -856,7 +864,7 @@
     var k = 1.5, x0 = D.right - 402 * k, base = (col.heroes.length ? bot + 60 + D.l : bot - D.heroH), end = base;
     // no photo (Outono): same size and right-hand column as the other collections, starting where the photo would
     CASE_PRODY = base; CASE_ROW1 = 0;
-    col.pieces.forEach(function (pc) {
+    piecesOrdered(col).forEach(function (pc) {
       var p = C.products[pc.product]; if (!p) return;
       var im = mImg(pc.img, x0 + pc.x * k, base + pc.y * k, pc.w * k, pc.h * k); im.n.firstChild.style.objectFit = "contain"; im.n.firstChild.alt = pTitle(p);
       var lab = mText('<span class="pn">' + pTitle(p) + "</span><br><i>" + (p.soldOut ? "out of stock" : p.price ? "$" + p.price : "price on request") + "</i>", x0 + pc.lx * k, base + pc.ly * k, 170 * k, { s: 15, lh: 22 });
